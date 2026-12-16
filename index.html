@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SuperMidCleanShoes — Love Your Shoes</title>
+  <title>Layanan Kami — SuperMidCleanShoes | Love Your Shoes</title>
+  <link rel="icon" type="image/jpeg" href="logo-supermidclean.jpg" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
     :root {
       --bg-white: #ffffff;
-      --bg-soft: #f8fafc;
-      --ink-main: #0f172a;
-      --ink-muted: #475569;
+      --bg-soft: #f5f7f9;
+      --bg-bar: #eef2f5;
+      --ink-main: #1e293b;
+      --ink-muted: #64748b;
       --border-line: #e2e8f0;
-      --before-orange: #ea580c;
-      --after-teal: #0d9488;
-      --mid-purple: #7c3aed;
-      /* Ganti URL di bawah ini jika ingin memakai foto/ilustrasi background lain */
-      --bg-photo: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=60");
+      --accent-teal: #0d9488;
+      --accent-sky: #0284c7;
+      --accent-purple: #7c3aed;
+      --accent-orange: #ea580c;
     }
 
     * {
@@ -29,363 +30,334 @@
       color: var(--ink-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-white);
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.92)),
-        radial-gradient(circle at 4% 28%, rgba(234, 88, 12, 0.08) 0%, transparent 38%),
-        radial-gradient(circle at 96% 28%, rgba(13, 148, 136, 0.09) 0%, transparent 38%),
-        radial-gradient(circle at 50% 8%, rgba(124, 58, 237, 0.06) 0%, transparent 42%),
-        var(--bg-photo);
-      background-size: auto, auto, auto, auto, cover;
-      background-position: center, center, center, center, center;
-      background-attachment: scroll, scroll, scroll, scroll, fixed;
       min-height: 100vh;
     }
 
-    .top-nav {
-      background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+    /* TOP UTILITY BAR */
+    .top-utility {
+      background-color: var(--bg-bar);
+      border-bottom: 1px solid var(--border-line);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      padding: 6px 0;
+    }
+
+    .top-utility a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .top-utility a:hover {
+      color: var(--accent-teal);
+    }
+
+    /* MAIN HEADER WITH CENTERED LOGO */
+    .main-header {
+      background-color: rgba(255, 255, 255, 0.98);
       border-bottom: 1px solid var(--border-line);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
 
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 2px solid var(--after-teal);
-      flex-shrink: 0;
-    }
-
-    .brand-mark {
-      font-weight: 800;
-      font-size: 1rem;
-      line-height: 1.1;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
+    .nav-link-clean {
       color: var(--ink-main);
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      font-style: italic;
-    }
-
-    .nav-edu-link {
-      color: var(--mid-purple) !important;
-      font-weight: 800 !important;
-      background: rgba(124, 58, 237, 0.08);
-      border: 1px solid rgba(124, 58, 237, 0.25);
-      padding: 5px 11px;
-      border-radius: 7px;
-      transition: all 0.15s ease;
-    }
-
-    .nav-edu-link:hover {
-      background: rgba(124, 58, 237, 0.16);
-    }
-
-    .btn-edu-bold {
-      background: linear-gradient(90deg, var(--after-teal) 0%, var(--mid-purple) 100%);
-      color: #ffffff;
-      border: 2px solid #0f172a;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 7px 14px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn-edu-bold:hover {
-      color: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
-    }
-
-    .edu-callout-bar {
-      background: linear-gradient(90deg, rgba(13, 148, 136, 0.09), rgba(124, 58, 237, 0.09));
-      border: 1.5px solid rgba(13, 148, 136, 0.35);
-      border-left: 5px solid var(--mid-purple);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 24px;
-    }
-
-    .hero-banner {
-      background: linear-gradient(115deg, #1b1114 0%, #0e172a 50%, #091d22 100%);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 32px 28px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 12% 35%, rgba(234, 88, 12, 0.18), transparent 44%),
-        radial-gradient(circle at 88% 35%, rgba(20, 184, 166, 0.2), transparent 44%),
-        radial-gradient(circle at 50% 85%, rgba(124, 58, 237, 0.14), transparent 48%);
-      pointer-events: none;
-    }
-
-    .hero-banner > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .ba-strip {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      font-size: 0.78rem;
       font-weight: 700;
+      font-size: 0.76rem;
       letter-spacing: 0.6px;
-    }
-
-    .ba-left {
-      color: #fdba74;
-    }
-
-    .ba-mid {
-      color: #e9d5ff;
-      font-size: 0.72rem;
       text-transform: uppercase;
-    }
-
-    .ba-right {
-      color: #5eead4;
-      text-align: right;
-    }
-
-    .hero-kicker {
-      font-size: 0.75rem;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #cbd5e1;
-      margin-bottom: 8px;
-    }
-
-    .hero-title {
-      font-weight: 900;
-      font-size: clamp(1.85rem, 4.4vw, 2.85rem);
-      line-height: 1.06;
-      letter-spacing: -0.4px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .hero-title span {
-      background: linear-gradient(90deg, #fb923c 0%, #c084fc 50%, #2dd4bf 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      color: #e2e8f0;
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-      max-width: 700px;
-    }
-
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 0.84rem;
-      color: #f8fafc;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #f8fafc;
       text-decoration: none;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
-    .meta-item:hover {
-      color: #5eead4;
+    .nav-link-clean:hover,
+    .nav-link-clean.active {
+      color: var(--accent-teal);
+      border-bottom-color: var(--accent-teal);
     }
 
-    .meta-item i {
-      color: #fbbf24;
-    }
-
-    .page-shell {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 16px 0;
-    }
-
-    .sheet-card {
-      background-color: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-line);
-      border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .sheet-card::before {
-      content: "";
-      display: block;
-      height: 3px;
-      background: linear-gradient(90deg, var(--before-orange), var(--mid-purple), var(--after-teal));
-    }
-
-    .sheet-header {
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--border-line);
-      background-color: var(--bg-soft);
-    }
-
-    .treatment-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .treatment-table th,
-    .treatment-table td {
-      border: 1px solid var(--border-line);
-      padding: 13px 16px;
-      vertical-align: middle;
-    }
-
-    .treatment-table thead th {
-      background-color: var(--bg-soft);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--ink-muted);
-    }
-
-    .treatment-name {
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: 0.2px;
-      margin-bottom: 0;
-      color: var(--ink-main);
-    }
-
-    .icon-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      border: 1px solid rgba(13, 148, 136, 0.22);
-      background: linear-gradient(135deg, rgba(234, 88, 12, 0.06), rgba(13, 148, 136, 0.08));
-      color: var(--after-teal);
+    .center-brand {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
+      text-decoration: none;
+      gap: 4px;
     }
 
-    .desc-text {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-      line-height: 1.4;
+    .center-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #0b1324;
+      border: 2px solid var(--accent-teal);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.18);
+    }
+
+    .center-brand-name {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: var(--ink-main);
+      line-height: 1;
+    }
+
+    .center-brand-tag {
+      font-size: 0.64rem;
+      color: var(--accent-teal);
+      font-style: italic;
+      line-height: 1;
+    }
+
+    /* PAGE TITLE BAR (BREADCRUMB STYLE LIKE REFERENCE) */
+    .page-title-bar {
+      background-color: var(--bg-soft);
+      border-bottom: 1px solid var(--border-line);
+      padding: 28px 0;
+    }
+
+    .page-title-main {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--ink-main);
       margin: 0;
     }
 
-    .price-pill {
+    .breadcrumb-clean {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .breadcrumb-clean a {
+      color: var(--accent-teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumb-clean a:hover {
+      text-decoration: underline;
+    }
+
+    .page-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 16px 24px;
+    }
+
+    /* SECTION HEADING WITH UNDERLINE ACCENT */
+    .section-title-group {
+      margin-bottom: 22px;
+    }
+
+    .section-heading {
+      font-size: 1.35rem;
       font-weight: 800;
-      font-size: 0.92rem;
       color: var(--ink-main);
-      white-space: nowrap;
+      margin-bottom: 8px;
     }
 
-    .btn-pick {
-      border: 1px solid var(--after-teal);
-      background: #ffffff;
-      color: var(--after-teal);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
+    .section-underline {
+      width: 54px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple));
+      border-radius: 999px;
+    }
+
+    /* SERVICE CARDS (3-COLUMN VISUAL ANATOMY STYLE) */
+    .service-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-line);
       border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn-pick:hover {
-      background: linear-gradient(90deg, var(--after-teal), #0f766e);
-      border-color: var(--after-teal);
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      border-color: rgba(13, 148, 136, 0.45);
+    }
+
+    .service-visual-box {
+      background: linear-gradient(180deg, #fafbfc 0%, #f1f5f9 100%);
+      border-bottom: 1px solid var(--border-line);
+      padding: 16px 14px 12px;
+      position: relative;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .service-wm {
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .service-dur {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--ink-main);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .shoe-diagram {
+      width: 100%;
+      max-height: 138px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .service-card-body {
+      padding: 14px 16px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .service-card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .service-card-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      margin-bottom: 6px;
+    }
+
+    .service-card-desc {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .btn-select-service {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      width: 100%;
+    }
+
+    .btn-select-service:hover {
+      background-color: var(--accent-teal);
+    }
+
+    /* INFO STRIP */
+    .info-banner-strip {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 36px 0;
+    }
+
+    .btn-teal-solid {
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-sky));
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-teal-solid:hover {
+      opacity: 0.94;
       color: #ffffff;
     }
 
-    .order-box {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border-line);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-    }
-
+    /* EDUCATION SECTION */
     .edu-card {
-      background: rgba(255, 255, 255, 0.96);
+      background-color: #ffffff;
       border: 1px solid var(--border-line);
-      border-radius: 12px;
+      border-radius: 6px;
       padding: 18px;
       height: 100%;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .edu-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-    }
-
-    .edu-tag {
-      font-size: 0.72rem;
+    .edu-badge {
+      display: inline-block;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+      background-color: rgba(13, 148, 136, 0.1);
+      color: var(--accent-teal);
       padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(13, 148, 136, 0.1);
-      color: var(--after-teal);
-    }
-
-    .edu-dont {
-      background: rgba(255, 247, 237, 0.96);
-      border: 1px solid #fed7aa;
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-radius: 4px;
+      margin-bottom: 10px;
     }
 
     .edu-do {
-      background: rgba(240, 253, 250, 0.96);
+      background-color: #f0fdfa;
       border: 1px solid #99f6e4;
-      border-radius: 10px;
-      padding: 14px 16px;
+      border-radius: 6px;
+      padding: 16px;
     }
 
-    .testimonial-card {
-      background: var(--bg-soft);
+    .edu-dont {
+      background-color: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    /* TESTIMONIALS & ORDER SECTION */
+    .order-panel {
+      background-color: #ffffff;
       border: 1px solid var(--border-line);
-      border-radius: 10px;
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .review-item {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
       padding: 12px 14px;
       margin-bottom: 10px;
     }
@@ -395,307 +367,194 @@
       font-size: 0.82rem;
     }
 
-    .btn-google-review {
-      background: #ffffff;
-      color: var(--ink-main);
-      border: 1px solid #cbd5e1;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 9px 14px;
-      border-radius: 8px;
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-
-    .btn-google-review:hover {
-      background: #f1f5f9;
-      color: var(--ink-main);
-      border-color: #94a3b8;
-    }
-
-    .summary-box {
-      background: var(--bg-soft);
+    .summary-card {
+      background-color: var(--bg-soft);
       border: 1px solid var(--border-line);
-      border-left: 3px solid var(--after-teal);
-      border-radius: 10px;
-      padding: 16px;
+      border-left: 3px solid var(--accent-teal);
+      border-radius: 6px;
+      padding: 14px 16px;
     }
 
-    .btn-order-main {
-      background: linear-gradient(90deg, #0f172a 0%, #134e4a 100%);
+    .btn-wa-submit {
+      background-color: #0f172a;
       color: #ffffff;
-      border: 1px solid rgba(13, 148, 136, 0.35);
+      border: none;
       font-weight: 700;
       padding: 12px 18px;
-      border-radius: 8px;
+      border-radius: 4px;
       width: 100%;
-      transition: opacity 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
-    .btn-order-main:hover {
-      opacity: 0.94;
-      color: #ffffff;
+    .btn-wa-submit:hover {
+      background-color: var(--accent-teal);
     }
 
-    .btn-accent-dark {
-      background: linear-gradient(90deg, var(--after-teal), #0284c7);
-      border: none;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .btn-accent-dark:hover {
-      opacity: 0.94;
-      color: #ffffff;
-    }
-
+    /* FOOTER */
     .site-footer {
-      margin-top: 48px;
-      background:
-        radial-gradient(circle at 12% 25%, rgba(20, 184, 166, 0.16), transparent 45%),
-        radial-gradient(circle at 88% 25%, rgba(124, 58, 237, 0.18), transparent 48%),
-        linear-gradient(125deg, #0b1324 0%, #111d36 55%, #1e1638 100%);
-      color: #f8fafc;
-      padding: 40px 16px 26px;
-      border-top: 3px solid transparent;
-      border-image: linear-gradient(90deg, var(--after-teal), var(--mid-purple)) 1;
+      margin-top: 52px;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 40px 16px 24px;
+      border-top: 3px solid var(--accent-teal);
     }
 
     .footer-inner {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
     .footer-logo {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
+      object-fit: cover;
       border: 2px solid #2dd4bf;
-      box-shadow: 0 0 16px rgba(45, 212, 191, 0.25);
       flex-shrink: 0;
     }
 
-    .footer-brand-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
-
-    .footer-brand-tag {
-      font-size: 0.78rem;
-      color: #5eead4;
-      font-style: italic;
-      margin-bottom: 6px;
-    }
-
-    .footer-desc {
-      color: #e2e8f0;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      max-width: 620px;
-      margin: 0;
-    }
-
-    .footer-divider {
-      border: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      margin: 26px 0;
-    }
-
-    .footer-heading {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: #ffffff;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .footer-heading i {
-      color: #2dd4bf;
-    }
-
     .footer-link {
-      color: #f8fafc;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-size: 0.9rem;
+      color: #5eead4;
+      text-decoration: none;
     }
 
     .footer-link:hover {
-      color: #5eead4;
+      text-decoration: underline;
     }
 
     .footer-bottom {
-      margin-top: 28px;
-      padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 26px;
+      padding-top: 16px;
       font-size: 0.8rem;
-      color: #cbd5e1;
+      color: #94a3b8;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
     }
-
-    @media (max-width: 767px) {
-      .treatment-table thead {
-        display: none;
-      }
-      .treatment-table tr {
-        display: block;
-        border-bottom: 2px solid var(--border-line);
-        margin-bottom: 12px;
-      }
-      .treatment-table td {
-        display: block;
-        border: none;
-        border-bottom: 1px solid #eef2f7;
-        padding: 10px 14px;
-      }
-      .treatment-table td:last-child {
-        border-bottom: none;
-      }
-    }
   </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="top-nav py-3">
-    <div class="container d-flex justify-content-between align-items-center" style="max-width: 1040px;">
-      <a href="#top-header" onclick="showMainPage()" class="text-decoration-none text-dark d-flex align-items-center gap-2">
-        <img src="https://lh3.googleusercontent.com/d/1exPy83vzyao7gtcW3EmLwGLZLF7otVSj" alt="Logo SuperMidCleanShoes" class="brand-logo">
-        <div class="d-flex flex-column">
-          <span class="brand-mark">SUPERMIDCLEANSHOES</span>
-          <span class="brand-sub">"Love Your Shoes" • Graha Candimas Blok B3 Sidoarjo</span>
-        </div>
-      </a>
-      <div class="d-flex gap-2 gap-sm-3 align-items-center small fw-semibold">
-        <a href="#daftar-harga" onclick="showMainPage()" class="text-dark text-decoration-none d-none d-md-inline">Daftar Layanan</a>
-        <a href="#edukasi-perawatan" onclick="showEducationPage()" class="text-decoration-none nav-edu-link">
-          <i class="bi bi-book-half me-1"></i>Edukasi Perawatan
-        </a>
-        <a href="#cara-pesan" onclick="showMainPage()" class="btn btn-sm btn-accent-dark px-3 rounded-2">Pesan Sekarang</a>
+  <!-- TOP UTILITY BAR -->
+  <div class="top-utility">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2" style="max-width: 1120px;">
+      <div>
+        <i class="bi bi-geo-alt-fill text-teal me-1"></i>
+        Graha Candimas Blok B3, Sidoarjo • Antar-Jemput Surabaya &amp; Sidoarjo
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="https://wa.me/6282327160026" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> 082327160026</a>
+        <a href="https://instagram.com/super.midclean" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.tiktok.com/@super.midclean" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
+        <a href="#order-section" onclick="showMainView()"><i class="bi bi-bag-check"></i> Pesan</a>
       </div>
     </div>
-  </nav>
+  </div>
 
-  <div class="page-shell" id="top-header">
+  <!-- MAIN NAVIGATION BAR WITH CENTERED LOGO -->
+  <header class="main-header py-3">
+    <div class="container" style="max-width: 1120px;">
+      <div class="row align-items-center text-center g-2">
+        <div class="col-5 col-md-4 d-flex justify-content-start justify-content-md-end gap-3 gap-lg-4">
+          <a href="#top-page" onclick="showMainView()" class="nav-link-clean">Beranda</a>
+          <a href="#cleaning-section" onclick="showMainView()" class="nav-link-clean active">Layanan</a>
+          <a href="#reviews-section" onclick="showMainView()" class="nav-link-clean d-none d-sm-inline">Testimoni</a>
+        </div>
 
-    <!-- HERO HEADER BERNUANSA BEFORE / AFTER -->
-    <header class="hero-banner mb-4">
-      <div class="ba-strip">
-        <div class="ba-left"><i class="bi bi-droplet-half me-1"></i> BEFORE • SPESIALIS CUCI SEPATU</div>
-        <div class="ba-mid">RISE &amp; SHINE CLEAN</div>
-        <div class="ba-right">BERSIH, WANGI &amp; TERAWAT • AFTER <i class="bi bi-stars ms-1"></i></div>
+        <div class="col-2 col-md-4 d-flex justify-content-center">
+          <a href="#top-page" onclick="showMainView()" class="center-brand">
+            <img src="logo-supermidclean.jpg" alt="Logo SuperMidCleanShoes" class="center-logo">
+            <span class="center-brand-name d-none d-md-inline">SUPERMIDCLEANSHOES</span>
+            <span class="center-brand-tag d-none d-md-inline">Love Your Shoes</span>
+          </a>
+        </div>
+
+        <div class="col-5 col-md-4 d-flex justify-content-end justify-content-md-start gap-2 gap-lg-3 align-items-center">
+          <a href="#order-section" onclick="showMainView()" class="nav-link-clean">Pemesanan</a>
+          <button type="button" onclick="showEducationView()" class="btn btn-sm btn-outline-dark fw-semibold" style="font-size: 0.74rem;">
+            Edukasi
+          </button>
+        </div>
       </div>
+    </div>
+  </header>
 
-      <div class="hero-kicker">— SuperMidCleanShoes • Love Your Shoes</div>
-      <h1 class="hero-title">DAFTAR HARGA <span>PERAWATAN.</span></h1>
-      <p class="hero-desc">
-        Tarif resmi cuci &amp; treatment untuk sepatu, tas, dan barang kesayanganmu. Layanan antar-jemput area Surabaya &amp; Sidoarjo.
+  <!-- PAGE TITLE & BREADCRUMB BAR -->
+  <div class="page-title-bar" id="top-page">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2" style="max-width: 1120px;">
+      <h1 class="page-title-main" id="pageBannerTitle">LAYANAN KAMI</h1>
+      <p class="breadcrumb-clean" id="pageBannerTrail">
+        <a href="#top-page" onclick="showMainView()">Beranda</a> / <span>Layanan Kami</span>
       </p>
-      <div class="meta-bar">
-        <span class="meta-item">
-          <i class="bi bi-geo-alt-fill"></i> Graha Candimas Blok B3 Sidoarjo
-        </span>
-        <a href="https://instagram.com/super.midclean" target="_blank" rel="noopener" class="meta-item">
-          <i class="bi bi-instagram"></i> IG: super.midclean
-        </a>
-        <a href="https://www.tiktok.com/@super.midclean" target="_blank" rel="noopener" class="meta-item">
-          <i class="bi bi-tiktok"></i> TikTok: super.midclean
-        </a>
-        <a href="https://wa.me/6282327160026" target="_blank" rel="noopener" class="meta-item">
-          <i class="bi bi-whatsapp"></i> WA: 082327160026
-        </a>
-      </div>
-    </header>
+    </div>
+  </div>
 
-    <!-- HALAMAN UTAMA: DAFTAR LAYANAN + TESTIMONI & FORM PESAN -->
+  <!-- MAIN PAGE CONTENT -->
+  <main class="page-container">
     <div id="mainCatalogView">
-      <!-- DAFTAR LAYANAN & TARIF -->
-      <section id="daftar-harga" class="mb-4">
+
+      <!-- SECTION 1: CLEANING & TREATMENT (3-COLUMN VISUAL ANATOMY GRID) -->
+      <section id="cleaning-section" class="mb-5">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
-          <div>
-            <h2 class="h5 fw-bold mb-1">Daftar Layanan &amp; Tarif</h2>
-            <p class="text-muted small mb-0">Klik tombol <strong>Pilih</strong> pada layanan yang diinginkan untuk mengisi form pesanan di bawah.</p>
+          <div class="section-title-group mb-0">
+            <h2 class="section-heading">Cleaning &amp; Treatment</h2>
+            <div class="section-underline"></div>
           </div>
-          <div class="d-flex gap-2 align-items-center flex-wrap">
-            <span class="badge text-bg-light border text-dark">Diskon 10% Otomatis (≥3 Item/Pasang)</span>
-            <button type="button" class="btn-edu-bold" onclick="showEducationPage()">
-              <i class="bi bi-book-half"></i> Halaman Edukasi Perawatan
-            </button>
-          </div>
+          <span class="badge text-bg-light border text-dark py-2 px-3">
+            <i class="bi bi-tag-fill text-success me-1"></i>Diskon 10% Otomatis untuk ≥ 3 Item / Pasang
+          </span>
         </div>
 
-        <div class="sheet-card">
-          <div class="sheet-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div>
-              <h3 class="h6 fw-bold mb-0 text-uppercase">Katalog Layanan SuperMidCleanShoes</h3>
-              <small class="text-muted">Alamat: Graha Candimas Blok B3 Sidoarjo • WA: 082327160026</small>
-            </div>
-            <a href="#cara-pesan" class="btn btn-sm btn-accent-dark">Langsung ke Form Pesan</a>
-          </div>
-
-          <div class="table-responsive">
-            <table class="treatment-table">
-              <thead>
-                <tr>
-                  <th style="width: 26%;">Layanan</th>
-                  <th style="width: 44%;">Detail &amp; Estimasi Pengerjaan</th>
-                  <th style="width: 30%;" class="text-end">Tarif &amp; Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="servicesBody"></tbody>
-            </table>
-          </div>
-        </div>
+        <div class="row g-4" id="cleaningGrid"></div>
       </section>
 
-      <!-- BANNER AKSES TEBAL MENUJU EDUKASI PERAWATAN -->
-      <div class="edu-callout-bar d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <div>
-          <div class="fw-bold small text-uppercase" style="color: var(--mid-purple);">Tips &amp; Panduan Bahan Sepatu</div>
-          <div class="fw-bold text-dark">Ingin tahu cara merawat bahan kanvas, suede, kulit, atau tas agar lebih awet?</div>
+      <!-- SECTION 2: SPECIAL CARE & BAGS/CAPS -->
+      <section id="special-section" class="mb-4">
+        <div class="section-title-group">
+          <h2 class="section-heading">Special Care, Tas &amp; Topi</h2>
+          <div class="section-underline"></div>
         </div>
-        <button type="button" class="btn-edu-bold" onclick="showEducationPage()">
-          <i class="bi bi-arrow-right-circle-fill"></i> Buka Halaman Edukasi Perawatan
+
+        <div class="row g-4" id="specialGrid"></div>
+      </section>
+
+      <!-- EDUKASI CALLOUT STRIP -->
+      <div class="info-banner-strip d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <div class="fw-bold small text-uppercase" style="color: var(--accent-teal);">Panduan Perawatan Bahan</div>
+          <div class="fw-bold text-dark">Kenali cara merawat bahan kanvas, suede, kulit, tas, dan topi agar tidak cepat rusak.</div>
+        </div>
+        <button type="button" class="btn-teal-solid" onclick="showEducationView()">
+          <i class="bi bi-book-half me-1"></i>Buka Halaman Edukasi
         </button>
       </div>
 
-      <!-- KOLOM KIRI: TESTIMONI & ULASAN GOOGLE BUSINESS | KOLOM KANAN: FORM PEMESANAN -->
-      <section id="cara-pesan">
-        <div class="order-box">
+      <!-- SECTION 3: TESTIMONIALS & ORDER FORM -->
+      <section id="order-section" class="pt-2">
+        <div class="order-panel">
           <div class="row g-4">
-            <!-- TESTIMONI & UPLOAD ULASAN GOOGLE BUSINESS -->
-            <div class="col-lg-5">
+            <!-- LEFT: TESTIMONIALS -->
+            <div class="col-lg-5" id="reviews-section">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <h2 class="h5 fw-bold mb-0">Testimoni Pelanggan</h2>
-                <span class="badge text-bg-light border text-dark"><i class="bi bi-star-fill text-warning me-1"></i>Google Business</span>
+                <span class="badge text-bg-light border text-dark">
+                  <i class="bi bi-star-fill text-warning me-1"></i>Google Business
+                </span>
               </div>
               <p class="small text-muted mb-3">
-                Ulasan pelanggan untuk <strong>SuperMidCleanShoes</strong> (Graha Candimas Blok B3 Sidoarjo).
+                Ulasan pelanggan <strong>SuperMidCleanShoes</strong> di Graha Candimas Blok B3, Sidoarjo.
               </p>
 
               <div id="testimonialList" class="mb-3"></div>
 
-              <a id="googleReviewLink" href="https://www.google.com/maps/search/?api=1&query=SuperMidCleanShoes+Graha+Candimas+Blok+B3+Sidoarjo" target="_blank" rel="noopener" class="btn-google-review mb-3">
-                <i class="bi bi-google text-danger"></i> Tulis &amp; Upload Ulasan di Google Business
+              <a id="googleReviewLink" href="https://www.google.com/maps/search/?api=1&query=SuperMidCleanShoes+Graha+Candimas+Blok+B3+Sidoarjo" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm w-100 fw-semibold mb-3">
+                <i class="bi bi-google text-danger me-1"></i> Tulis Ulasan di Google Business
               </a>
 
-              <form id="reviewForm" class="p-3 rounded-3 bg-light border">
-                <div class="fw-bold small mb-2">Tambah Testimoni di Halaman Ini</div>
+              <form id="reviewForm" class="p-3 rounded bg-light border">
+                <div class="fw-bold small mb-2">Tambah Testimoni</div>
                 <div class="row g-2 mb-2">
                   <div class="col-7">
                     <input type="text" id="revName" class="form-control form-control-sm" placeholder="Nama pelanggan" required>
@@ -707,16 +566,14 @@
                     </select>
                   </div>
                 </div>
-                <textarea id="revText" class="form-control form-control-sm mb-2" rows="2" placeholder="Tulis pengalaman cuci sepatu/tas..." required></textarea>
-                <button type="submit" class="btn btn-sm btn-dark w-100 fw-semibold">
-                  <i class="bi bi-plus-circle me-1"></i>Simpan Testimoni
-                </button>
+                <textarea id="revText" class="form-control form-control-sm mb-2" rows="2" placeholder="Ceritakan hasil perawatan sepatu/tas..." required></textarea>
+                <button type="submit" class="btn btn-sm btn-dark w-100 fw-semibold">Simpan Testimoni</button>
               </form>
             </div>
 
-            <!-- FORM PEMESANAN -->
+            <!-- RIGHT: ORDER FORM -->
             <div class="col-lg-7">
-              <h2 class="h5 fw-bold mb-3">Form Pemesanan</h2>
+              <h2 class="h5 fw-bold mb-3">Form Pemesanan &amp; Antar-Jemput</h2>
               <form id="orderForm">
                 <div class="row g-3 mb-3">
                   <div class="col-md-6">
@@ -744,22 +601,22 @@
                   <div class="col-md-5">
                     <label for="areaSelect" class="form-label small fw-semibold">Area Antar-Jemput</label>
                     <select id="areaSelect" class="form-select">
-                      <option value="Surabaya">Surabaya (Gratis)</option>
                       <option value="Sidoarjo">Sidoarjo (Gratis)</option>
+                      <option value="Surabaya">Surabaya (Gratis)</option>
                     </select>
                   </div>
                   <div class="col-md-7">
                     <label for="shoeNote" class="form-label small fw-semibold">Merk / Jenis Sepatu atau Tas</label>
-                    <input type="text" id="shoeNote" class="form-control" placeholder="Contoh: Sneakers putih / Sepatu kulit">
+                    <input type="text" id="shoeNote" class="form-control" placeholder="Contoh: Sneakers putih / Sepatu suede">
                   </div>
                 </div>
 
                 <div class="mb-3">
-                  <label for="addressInput" class="form-label small fw-semibold">Alamat Penjemputan / Keterangan Khusus</label>
+                  <label for="addressInput" class="form-label small fw-semibold">Alamat Penjemputan / Catatan</label>
                   <textarea id="addressInput" class="form-control" rows="2" placeholder="Tulis alamat penjemputan atau catatan khusus..." required></textarea>
                 </div>
 
-                <div class="summary-box mb-3">
+                <div class="summary-card mb-3">
                   <div class="d-flex justify-content-between small mb-1">
                     <span>Subtotal</span>
                     <span id="sumSubtotal">Rp 0</span>
@@ -774,7 +631,7 @@
                   </div>
                 </div>
 
-                <button type="submit" class="btn-order-main">
+                <button type="submit" class="btn-wa-submit">
                   <i class="bi bi-whatsapp me-2"></i>Kirim Pesanan ke WhatsApp
                 </button>
               </form>
@@ -784,113 +641,94 @@
       </section>
     </div>
 
-    <!-- HALAMAN SELANJUTNYA: EDUKASI CARA PERAWATAN SEPATU -->
-    <section id="edukasi-perawatan" class="d-none">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <!-- EDUCATION VIEW -->
+    <section id="educationView" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-          <h2 class="h4 fw-bold mb-1">Edukasi Cara Perawatan Sepatu</h2>
-          <p class="text-muted small mb-0">Panduan perawatan harian berdasarkan bahan agar sepatu, tas, dan topi lebih awet dan terawat.</p>
+          <h2 class="h4 fw-bold mb-1">Edukasi Perawatan Sepatu, Tas &amp; Topi</h2>
+          <p class="text-muted small mb-0">Panduan perawatan berdasarkan bahan agar tidak cepat pudar atau rusak.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-dark fw-bold" onclick="showMainPage()">
-          <i class="bi bi-arrow-left me-1"></i>Kembali ke Daftar Layanan &amp; Pesan
+        <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="showMainView()">
+          <i class="bi bi-arrow-left me-1"></i>Kembali ke Layanan
         </button>
       </div>
 
       <div class="row g-3 mb-4">
         <div class="col-md-6 col-lg-4">
           <div class="edu-card">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="edu-tag">Canvas &amp; Mesh</span>
-              <i class="bi bi-wind text-secondary fs-5"></i>
-            </div>
+            <span class="edu-badge">Canvas &amp; Mesh</span>
             <h3 class="h6 fw-bold">Sepatu Kanvas &amp; Jaring (Mesh)</h3>
             <p class="small text-secondary mb-3">
-              Sikat noda kering terlebih dahulu, gunakan sabun/cleaner lembut dan sikat berbulu halus searah serat, lalu angin-anginkan di tempat teduh.
+              Bersihkan kotoran kering terlebih dahulu, gunakan cleaner lembut dan sikat halus searah serat, lalu angin-anginkan di tempat teduh.
             </p>
-            <button type="button" class="btn-pick" onclick="goToOrderService('Deep Clean')">Pilih Deep Clean</button>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="pickServiceAndOrder('Deep Clean')">Pilih Deep Clean</button>
           </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
           <div class="edu-card">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="edu-tag">Suede &amp; Nubuck</span>
-              <i class="bi bi-gem text-secondary fs-5"></i>
-            </div>
+            <span class="edu-badge">Suede &amp; Nubuck</span>
             <h3 class="h6 fw-bold">Bahan Suede &amp; Nubuck</h3>
             <p class="small text-secondary mb-3">
-              Hindari air berlebih dan sabun cair biasa. Bersihkan noda dengan sikat khusus suede/karet penghapus, lalu sisir bulu agar teksturnya tetap rata.
+              Hindari merendam air berlebih. Gunakan sikat khusus suede/karet pembersih untuk mengangkat noda lalu rapikan arah bulu bahan.
             </p>
-            <button type="button" class="btn-pick" onclick="goToOrderService('Sepatu Suede')">Pilih Sepatu Suede</button>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="pickServiceAndOrder('Sepatu Suede')">Pilih Sepatu Suede</button>
           </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
           <div class="edu-card">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="edu-tag">Leather / Kulit</span>
-              <i class="bi bi-shield-check text-secondary fs-5"></i>
-            </div>
+            <span class="edu-badge">Leather / Kulit</span>
             <h3 class="h6 fw-bold">Sepatu Kulit &amp; Fantofel</h3>
             <p class="small text-secondary mb-3">
-              Lap debu menggunakan kain mikrofiber lembap, hindari panas berlebih agar kulit tidak pecah/mengkerut, dan beri pelembap/semir sesuai jenis kulit.
+              Usap debu dengan kain lembut sedikit lembap, hindari panas berlebih agar kulit tidak kering/pecah, dan rawat dengan pelembap/semir sesuai bahan.
             </p>
-            <button type="button" class="btn-pick" onclick="goToOrderService('Sepatu Kulit')">Pilih Sepatu Kulit</button>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="pickServiceAndOrder('Sepatu Kulit')">Pilih Sepatu Kulit</button>
           </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
           <div class="edu-card">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="edu-tag">Midsole &amp; White</span>
-              <i class="bi bi-brightness-high text-secondary fs-5"></i>
-            </div>
+            <span class="edu-badge">Midsole &amp; White</span>
             <h3 class="h6 fw-bold">Sepatu Putih &amp; Midsole</h3>
             <p class="small text-secondary mb-3">
-              Segera bersihkan cipratan lumpur atau noda setelah dipakai agar tidak meresap dan menguning. Keringkan dengan kain bersih sebelum disimpan.
+              Segera bersihkan cipratan kotoran atau lumpur setelah dipakai agar tidak menempel terlalu lama pada bagian midsole dan upper putih.
             </p>
-            <button type="button" class="btn-pick" onclick="goToOrderService('Sepatu Putih')">Pilih Sepatu Putih</button>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="pickServiceAndOrder('Sepatu Putih')">Pilih Sepatu Putih</button>
           </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
           <div class="edu-card">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="edu-tag">Tas &amp; Topi</span>
-              <i class="bi bi-backpack text-secondary fs-5"></i>
-            </div>
+            <span class="edu-badge">Tas &amp; Topi</span>
             <h3 class="h6 fw-bold">Tas Ransel, Selempang &amp; Topi</h3>
             <p class="small text-secondary mb-3">
-              Kosongkan isi saku, bersihkan remah/debu di bagian dalam, dan hindari melipat bagian *brim* topi atau struktur keras tas saat pengeringan.
+              Kosongkan isi saku, bersihkan bagian dalam, dan hindari melipat bagian brim topi maupun struktur tas saat proses pengeringan.
             </p>
-            <button type="button" class="btn-pick" onclick="goToOrderService('Tas Ransel')">Pilih Tas Ransel</button>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="pickServiceAndOrder('Tas Ransel')">Pilih Tas Ransel</button>
           </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
           <div class="edu-card">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="edu-tag">Restorasi Warna</span>
-              <i class="bi bi-palette2 text-secondary fs-5"></i>
-            </div>
+            <span class="edu-badge">Restorasi Warna</span>
             <h3 class="h6 fw-bold">Warna Pudar / Tergores</h3>
             <p class="small text-secondary mb-3">
-              Jika warna bagian luar sudah memudar atau lecet akibat pemakaian lama, perawatan *re-paint* membantu mengembalikan tampilan warna lebih merata.
+              Untuk bagian yang warnanya mulai memudar atau tergores pemakaian, perawatan re-paint membantu meratakan tampilan warna kembali.
             </p>
-            <button type="button" class="btn-pick" onclick="goToOrderService('Re-Paint')">Pilih Re-Paint</button>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="pickServiceAndOrder('Re-Paint')">Pilih Re-Paint</button>
           </div>
         </div>
       </div>
 
-      <!-- DO & DON'T -->
-      <div class="row g-3 mb-4">
+      <div class="row g-3">
         <div class="col-md-6">
           <div class="edu-do h-100">
             <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-check-circle-fill me-1"></i>Yang Sebaiknya Dilakukan</h3>
             <ul class="small text-secondary mb-0 ps-3 lh-lg">
-              <li>Lepas tali sepatu dan *insole* (jika bisa dilepas) saat mencuci.</li>
-              <li>Angin-anginkan sepatu di ruangan berventilasi atau kipas angin setelah dicuci.</li>
-              <li>Simpan di rak/kotak bersirkulasi udara dan jauhkan dari tempat lembap.</li>
+              <li>Lepas tali sepatu dan insole saat mencuci jika memungkinkan.</li>
+              <li>Angin-anginkan di area bersirkulasi udara yang teduh.</li>
+              <li>Simpan di tempat kering dan tidak lembap.</li>
             </ul>
           </div>
         </div>
@@ -898,65 +736,37 @@
           <div class="edu-dont h-100">
             <h3 class="h6 fw-bold text-danger mb-2"><i class="bi bi-x-circle-fill me-1"></i>Yang Sebaiknya Dihindari</h3>
             <ul class="small text-secondary mb-0 ps-3 lh-lg">
-              <li>Merendam sepatu terlalu lama karena dapat melemahkan lem *midsole*.</li>
-              <li>Menjemur langsung di bawah sinar matahari terik atau memakai *hair dryer* panas.</li>
-              <li>Menggunakan deterjen pakaian keras atau cairan pemutih langsung pada bahan.</li>
+              <li>Merendam terlalu lama karena dapat memengaruhi perekat sol.</li>
+              <li>Menjemur langsung di bawah terik matahari atau panas tinggi.</li>
+              <li>Memakai pemutih keras langsung pada permukaan bahan.</li>
             </ul>
           </div>
         </div>
       </div>
-
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 rounded-3 bg-light border">
-        <span class="small text-secondary">Butuh bantuan perawatan detail atau antar-jemput area Surabaya &amp; Sidoarjo?</span>
-        <button type="button" class="btn btn-sm btn-accent-dark px-3" onclick="showMainPageAndScrollForm()">
-          <i class="bi bi-whatsapp me-1"></i>Pesan Perawatan Sekarang
-        </button>
-      </div>
     </section>
-
-  </div>
+  </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="d-flex flex-wrap align-items-center gap-3">
-        <img src="https://lh3.googleusercontent.com/d/1exPy83vzyao7gtcW3EmLwGLZLF7otVSj" alt="Logo SuperMidCleanShoes" class="footer-logo">
-        <div>
-          <div class="footer-brand-title">SUPERMIDCLEANSHOES</div>
-          <div class="footer-brand-tag">"Love Your Shoes" • Rise &amp; Shine Clean</div>
-          <p class="footer-desc">
-            Jasa perawatan dan cuci sepatu untuk sepatu, tas, dan topi dengan layanan antar-jemput area Surabaya &amp; Sidoarjo.
-          </p>
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6 d-flex align-items-center gap-3">
+          <img src="logo-supermidclean.jpg" alt="Logo SuperMidCleanShoes" class="footer-logo">
+          <div>
+            <div class="fw-bold text-white text-uppercase">SUPERMIDCLEANSHOES</div>
+            <div class="small" style="color: #5eead4; font-style: italic;">"Love Your Shoes" • Rise &amp; Shine Clean</div>
+            <p class="small text-light opacity-75 mb-0 mt-1">
+              Layanan cuci &amp; perawatan sepatu, tas, dan topi dengan antar-jemput area Surabaya &amp; Sidoarjo.
+            </p>
+          </div>
         </div>
-      </div>
 
-      <hr class="footer-divider">
-
-      <div class="row g-4">
         <div class="col-md-6">
-          <div class="footer-heading">
-            <i class="bi bi-whatsapp"></i> WhatsApp &amp; Pemesanan
-          </div>
-          <div class="mb-2">
-            <a href="https://wa.me/6282327160026" target="_blank" rel="noopener" class="footer-link">
-              082327160026
-            </a>
-          </div>
+          <div class="small mb-1"><i class="bi bi-geo-alt-fill text-info me-2"></i>Graha Candimas Blok B3, Sidoarjo</div>
+          <div class="small mb-1"><i class="bi bi-whatsapp text-success me-2"></i><a href="https://wa.me/6282327160026" target="_blank" rel="noopener" class="footer-link">082327160026</a></div>
           <div class="small text-light opacity-75">
-            Layanan konsultasi &amp; konfirmasi jadwal antar-jemput.
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="footer-heading">
-            <i class="bi bi-geo-alt"></i> Lokasi &amp; Sosial Media
-          </div>
-          <div class="mb-2">
-            <span class="footer-link">Graha Candimas Blok B3 Sidoarjo</span>
-          </div>
-          <div class="small text-light opacity-75 d-flex flex-wrap gap-3">
-            <span><i class="bi bi-instagram me-1"></i> IG: <strong>super.midclean</strong></span>
-            <span><i class="bi bi-tiktok me-1"></i> TikTok: <strong>super.midclean</strong></span>
+            <i class="bi bi-instagram me-1"></i> IG: <strong>super.midclean</strong> &nbsp;•&nbsp;
+            <i class="bi bi-tiktok me-1"></i> TikTok: <strong>super.midclean</strong>
           </div>
         </div>
       </div>
@@ -985,47 +795,193 @@
       }
     ];
 
-    const DAFTAR_LAYANAN = [
-      { nama: "Fast Clean", harga: 20000, detail: "Upper, Midsole, Outsole (2-3 Hari)", icon: "bi-wind" },
-      { nama: "Deep Clean", harga: 30000, detail: "Upper, Midsole, Outsole, Insole, Parfume (2-3 Hari)", icon: "bi-sparkles" },
-      { nama: "Sepatu Putih", harga: 35000, detail: "Upper, Midsole, Outsole, Insole, Parfume (2-3 Hari)", icon: "bi-brightness-high" },
-      { nama: "Sepatu Kulit", harga: 30000, detail: "Sepatu Boot, Fantofel (2-3 Hari)", icon: "bi-shield-check" },
-      { nama: "Re-Paint", harga: 40000, detail: "Pewarnaan Ulang (5-6 Hari)", icon: "bi-palette2" },
-      { nama: "Sepatu Wanita", harga: 25000, detail: "Sepatu Hak Tinggi, Flat Shoes (2-3 Hari)", icon: "bi-stars" },
-      { nama: "Sepatu Suede", harga: 35000, detail: "Sepatu dengan Kulit Berbahan Suede (4-5 Hari)", icon: "bi-gem" },
-      { nama: "Tas dan Topi", harga: 20000, detail: "Tas Selempang dan Topi (2-3 Hari)", icon: "bi-handbag" },
-      { nama: "Sepatu Anak", harga: 20000, detail: "Sepatu Anak (2-3 Hari)", icon: "bi-emoji-smile" },
-      { nama: "Tas Ransel", harga: 45000, detail: "Tas Ransel (6-7 Hari)", icon: "bi-backpack" }
+    const CLEANING_SERVICES = [
+      {
+        nama: "Fast Clean",
+        harga: 20000,
+        durasi: "2-3 Hari",
+        detail: "Upper, Midsole, Outsole",
+        bagian: ["UPPER", "MIDSOLE", "OUTSOLE"]
+      },
+      {
+        nama: "Deep Clean",
+        harga: 30000,
+        durasi: "2-3 Hari",
+        detail: "Upper, Midsole, Outsole, Insole, Parfume",
+        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE", "INSOLE"]
+      },
+      {
+        nama: "Sepatu Putih",
+        harga: 35000,
+        durasi: "2-3 Hari",
+        detail: "Upper, Midsole, Outsole, Insole, Parfume",
+        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE", "INSOLE"]
+      }
     ];
+
+    const SPECIAL_SERVICES = [
+      {
+        nama: "Sepatu Kulit",
+        harga: 30000,
+        durasi: "2-3 Hari",
+        detail: "Sepatu Boot, Fantofel",
+        bagian: ["UPPER", "MIDSOLE", "OUTSOLE"]
+      },
+      {
+        nama: "Re-Paint",
+        harga: 40000,
+        durasi: "5-6 Hari",
+        detail: "Pewarnaan Ulang",
+        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE"]
+      },
+      {
+        nama: "Sepatu Wanita",
+        harga: 25000,
+        durasi: "2-3 Hari",
+        detail: "Sepatu Hak Tinggi, Flat Shoes",
+        bagian: ["UPPER", "INSOLE", "OUTSOLE"]
+      },
+      {
+        nama: "Sepatu Suede",
+        harga: 35000,
+        durasi: "4-5 Hari",
+        detail: "Sepatu dengan Kulit Berbahan Suede",
+        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE"]
+      },
+      {
+        nama: "Tas dan Topi",
+        harga: 20000,
+        durasi: "2-3 Hari",
+        detail: "Tas Selempang dan Topi",
+        bagian: ["UPPER", "INSOLE"]
+      },
+      {
+        nama: "Sepatu Anak",
+        harga: 20000,
+        durasi: "2-3 Hari",
+        detail: "Sepatu Anak",
+        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE"]
+      },
+      {
+        nama: "Tas Ransel",
+        harga: 45000,
+        durasi: "6-7 Hari",
+        detail: "Tas Ransel",
+        bagian: ["UPPER", "LACES", "INSOLE"]
+      }
+    ];
+
+    const ALL_SERVICES = [...CLEANING_SERVICES, ...SPECIAL_SERVICES];
 
     function formatRp(num) {
       return "Rp " + Number(num || 0).toLocaleString("id-ID");
     }
 
-    function showEducationPage() {
+    function renderShoeAnatomySvg(bagianList) {
+      const hasLaces = bagianList.includes("LACES");
+      const hasInsole = bagianList.includes("INSOLE");
+      const hasUpper = bagianList.includes("UPPER");
+      const hasMidsole = bagianList.includes("MIDSOLE");
+      const hasOutsole = bagianList.includes("OUTSOLE");
+
+      return `
+        <svg viewBox="0 0 260 120" class="shoe-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          ${hasLaces ? `
+            <line x1="126" y1="36" x2="108" y2="20" stroke="#0d9488" stroke-width="1.2"/>
+            <text x="106" y="18" font-size="7.5" font-weight="700" fill="#0f172a" text-anchor="end">LACES</text>
+          ` : ""}
+          ${hasInsole ? `
+            <line x1="94" y1="54" x2="72" y2="24" stroke="#7c3aed" stroke-width="1.2"/>
+            <text x="70" y="22" font-size="7.5" font-weight="700" fill="#0f172a" text-anchor="end">INSOLE</text>
+          ` : ""}
+          ${hasUpper ? `
+            <line x1="168" y1="54" x2="188" y2="34" stroke="#0d9488" stroke-width="1.2"/>
+            <text x="191" y="36" font-size="7.5" font-weight="700" fill="#0f172a">UPPER</text>
+          ` : ""}
+          ${hasMidsole ? `
+            <line x1="196" y1="79" x2="218" y2="79" stroke="#0284c7" stroke-width="1.2"/>
+            <text x="221" y="81" font-size="7.5" font-weight="700" fill="#0f172a">MIDSOLE</text>
+          ` : ""}
+          ${hasOutsole ? `
+            <line x1="150" y1="90" x2="168" y2="108" stroke="#475569" stroke-width="1.2"/>
+            <text x="171" y="111" font-size="7.5" font-weight="700" fill="#0f172a">OUTSOLE</text>
+          ` : ""}
+
+          <!-- Shoe Upper -->
+          <path d="M58 52 C63 48, 70 50, 74 56 L108 56 L136 33 L156 38 L174 62 L204 70 C208 72, 209 76, 207 79 L58 79 C54 74, 54 57, 58 52 Z" fill="#1e293b"/>
+          <!-- Laces lines -->
+          <line x1="126" y1="43" x2="140" y2="49" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="134" y1="38" x2="148" y2="44" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="142" y1="35" x2="155" y2="40" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <!-- Midsole -->
+          <path d="M56 77 L208 77 L207 85 L59 85 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+          <!-- Outsole -->
+          <path d="M59 85 L207 85 L206 90 L61 90 Z" fill="#334155"/>
+        </svg>
+      `;
+    }
+
+    function buildServiceCard(item) {
+      return `
+        <div class="col-md-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-visual-box">
+              <div class="service-top-meta">
+                <span class="service-wm">SUPERMIDCLEAN</span>
+                <span class="service-dur"><i class="bi bi-clock me-1"></i>${item.durasi}</span>
+              </div>
+              ${renderShoeAnatomySvg(item.bagian)}
+            </div>
+            <div class="service-card-body">
+              <div>
+                <div class="service-card-title">${item.nama}</div>
+                <div class="service-card-price">${formatRp(item.harga)}</div>
+                <div class="service-card-desc">${item.detail}</div>
+              </div>
+              <button type="button" class="btn-select-service" onclick="pickServiceAndOrder('${item.nama.replace(/'/g, "\\'")}')">
+                Pilih Layanan
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServiceGrids() {
+      document.getElementById("cleaningGrid").innerHTML = CLEANING_SERVICES.map(buildServiceCard).join("");
+      document.getElementById("specialGrid").innerHTML = SPECIAL_SERVICES.map(buildServiceCard).join("");
+
+      const select = document.getElementById("serviceSelect");
+      select.innerHTML = ALL_SERVICES.map(item =>
+        `<option value="${item.nama}|${item.harga}">${item.nama} — ${formatRp(item.harga)}</option>`
+      ).join("");
+
+      updateCalculator();
+    }
+
+    function showEducationView() {
       document.getElementById("mainCatalogView").classList.add("d-none");
-      document.getElementById("edukasi-perawatan").classList.remove("d-none");
-      document.getElementById("edukasi-perawatan").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("educationView").classList.remove("d-none");
+      document.getElementById("pageBannerTitle").textContent = "EDUKASI PERAWATAN";
+      document.getElementById("pageBannerTrail").innerHTML = `<a href="#top-page" onclick="showMainView()">Beranda</a> / <span>Edukasi Perawatan</span>`;
+      document.getElementById("top-page").scrollIntoView({ behavior: "smooth" });
     }
 
-    function showMainPage() {
-      document.getElementById("edukasi-perawatan").classList.add("d-none");
+    function showMainView() {
+      document.getElementById("educationView").classList.add("d-none");
       document.getElementById("mainCatalogView").classList.remove("d-none");
+      document.getElementById("pageBannerTitle").textContent = "LAYANAN KAMI";
+      document.getElementById("pageBannerTrail").innerHTML = `<a href="#top-page" onclick="showMainView()">Beranda</a> / <span>Layanan Kami</span>`;
     }
 
-    function showMainPageAndScrollForm() {
-      showMainPage();
-      document.getElementById("cara-pesan").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function goToOrderService(namaLayanan) {
-      const found = DAFTAR_LAYANAN.find(item => item.nama === namaLayanan);
-      showMainPage();
+    function pickServiceAndOrder(namaLayanan) {
+      const found = ALL_SERVICES.find(item => item.nama === namaLayanan);
+      showMainView();
       if (found) {
-        serviceSelect.value = `${found.nama}|${found.harga}`;
+        document.getElementById("serviceSelect").value = `${found.nama}|${found.harga}`;
         updateCalculator();
       }
-      document.getElementById("cara-pesan").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("order-section").scrollIntoView({ behavior: "smooth" });
     }
 
     function setupGoogleReviewLink() {
@@ -1049,7 +1005,7 @@
       document.getElementById("testimonialList").innerHTML = reviews.slice(0, 3).map(r => {
         const stars = "★".repeat(Number(r.rating) || 5) + "☆".repeat(Math.max(0, 5 - (Number(r.rating) || 5)));
         return `
-          <div class="testimonial-card">
+          <div class="review-item">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <strong class="small">${r.name}</strong>
               <span class="stars-gold">${stars}</span>
@@ -1075,41 +1031,6 @@
 
     const serviceSelect = document.getElementById("serviceSelect");
     const qtyInput = document.getElementById("qtyInput");
-
-    function renderServicesTable() {
-      document.getElementById("servicesBody").innerHTML = DAFTAR_LAYANAN.map(item => `
-        <tr>
-          <td>
-            <div class="d-flex align-items-center gap-2">
-              <span class="icon-badge"><i class="bi ${item.icon}"></i></span>
-              <span class="treatment-name">${item.nama}</span>
-            </div>
-          </td>
-          <td><p class="desc-text">${item.detail}</p></td>
-          <td class="text-end">
-            <div class="d-inline-flex align-items-center gap-3">
-              <span class="price-pill">${formatRp(item.harga)}</span>
-              <button type="button" class="btn-pick" onclick="pilihLayanan('${item.nama.replace(/'/g, "\\'")}', ${item.harga})">
-                Pilih
-              </button>
-            </div>
-          </td>
-        </tr>
-      `).join("");
-
-      serviceSelect.innerHTML = DAFTAR_LAYANAN.map(item =>
-        `<option value="${item.nama}|${item.harga}">${item.nama} — ${formatRp(item.harga)}</option>`
-      ).join("");
-
-      updateCalculator();
-    }
-
-    function pilihLayanan(nama, harga) {
-      showMainPage();
-      serviceSelect.value = `${nama}|${harga}`;
-      updateCalculator();
-      document.getElementById("cara-pesan").scrollIntoView({ behavior: "smooth" });
-    }
 
     function updateCalculator() {
       const [serviceName, priceStr] = serviceSelect.value.split("|");
@@ -1162,7 +1083,7 @@
 
     setupGoogleReviewLink();
     renderReviews();
-    renderServicesTable();
+    renderServiceGrids();
   </script>
 </body>
 </html>
