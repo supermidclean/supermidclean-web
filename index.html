@@ -50,7 +50,9 @@
       --accent-amber: #f59e0b;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -62,6 +64,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     .text-teal {
@@ -131,10 +134,11 @@
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      object-fit: cover;
+      object-fit: contain;
       background-color: #0b1324;
       border: 2px solid var(--accent-teal);
       box-shadow: 0 3px 10px rgba(13, 148, 136, 0.18);
+      display: block;
     }
 
     .center-brand-name {
@@ -152,10 +156,10 @@
       line-height: 1;
     }
 
-    /* Hero Banner dengan Gambar Latar */
+    /* Hero Banner dengan Gambar Latar (Anti Terpotong) */
     .hero-banner {
       position: relative;
-      min-height: 430px;
+      min-height: clamp(440px, 64vh, 580px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -163,36 +167,39 @@
       color: #ffffff;
       background-color: #1e293b;
       background-image:
-        linear-gradient(180deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.78) 100%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.66) 0%, rgba(15, 23, 42, 0.78) 100%),
         url("hero-bg.jpg"),
         linear-gradient(135deg, #134e4a 0%, #0f172a 100%);
       background-size: cover;
-      background-position: center;
+      background-position: center center;
+      background-repeat: no-repeat;
       border-bottom: 1px solid var(--border-line);
-      padding: 56px 20px;
+      padding: 52px 20px;
+      overflow: hidden;
     }
 
     .hero-banner-inner {
       position: relative;
       z-index: 2;
       max-width: 820px;
+      width: 100%;
       margin: 0 auto;
     }
 
     .hero-kicker {
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 2.2px;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: #fde68a;
       margin-bottom: 10px;
     }
 
     .hero-main-title {
-      font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+      font-size: clamp(1.75rem, 4.2vw, 2.95rem);
       font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: 0.6px;
+      line-height: 1.15;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       color: #ffffff;
       margin-bottom: 10px;
@@ -200,7 +207,7 @@
     }
 
     .hero-love-line {
-      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-size: clamp(1.1rem, 2.1vw, 1.5rem);
       font-weight: 700;
       font-style: italic;
       color: #5eead4;
@@ -578,9 +585,11 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      object-fit: cover;
+      object-fit: contain;
+      background-color: #0b1324;
       border: 2px solid #2dd4bf;
       flex-shrink: 0;
+      display: block;
     }
 
     .footer-link {
@@ -602,6 +611,22 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-banner {
+        min-height: 410px;
+        padding: 40px 16px;
+        background-position: center bottom;
+      }
+
+      .hero-main-title {
+        font-size: 1.65rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>
@@ -746,7 +771,7 @@
           <div class="section-underline"></div>
         </div>
         <span class="badge text-bg-light border text-dark py-2 px-3">
-          <i class="bi bi-tag-fill text-success me-1"></i>Diskon 10% Otomatis untuk ≥ 3 Item / Pasang
+          <i class="bi bi-tag-fill text-success me-1"></i>Diskon 10% Otomatis untuk &ge; 3 Item / Pasang
         </span>
       </div>
 
@@ -939,63 +964,64 @@
           <div class="row g-3 mb-3">
             <div class="col-md-6">
               <label for="custName" class="form-label small fw-semibold">Nama Lengkap</label>
-              <input type="text" id="custName" class="form-control" placeholder="Contoh: Dimas Aditya" required>
+              <input type="text" id="custName" class="form-control form-control-sm" placeholder="Contoh: Raka Pratama" required>
             </div>
             <div class="col-md-6">
               <label for="custWa" class="form-label small fw-semibold">Nomor WhatsApp</label>
-              <input type="tel" id="custWa" class="form-control" placeholder="Contoh: 08123456789" required>
+              <input type="tel" id="custWa" class="form-control form-control-sm" placeholder="Contoh: 081234567890" required>
             </div>
           </div>
 
           <div class="row g-3 mb-3">
-            <div class="col-md-7">
-              <label for="serviceSelect" class="form-label small fw-semibold">Layanan</label>
-              <select id="serviceSelect" class="form-select"></select>
+            <div class="col-md-6">
+              <label for="serviceSelect" class="form-label small fw-semibold">Jenis Layanan</label>
+              <select id="serviceSelect" class="form-select form-select-sm"></select>
             </div>
-            <div class="col-md-5">
-              <label for="qtyInput" class="form-label small fw-semibold">Jumlah (Pasang/Item)</label>
-              <input type="number" id="qtyInput" class="form-control" min="1" value="1" required>
+            <div class="col-md-6">
+              <label for="itemQty" class="form-label small fw-semibold">Jumlah Item / Pasang</label>
+              <input type="number" id="itemQty" class="form-control form-control-sm" min="1" value="1" required>
             </div>
           </div>
 
           <div class="row g-3 mb-3">
-            <div class="col-md-5">
-              <label for="areaSelect" class="form-label small fw-semibold">Area Antar-Jemput / Cabang</label>
-              <select id="areaSelect" class="form-select">
-                <option value="Antar-Jemput Sidoarjo">Antar-Jemput Sidoarjo</option>
-                <option value="Antar-Jemput Surabaya">Antar-Jemput Surabaya</option>
-                <option value="Cabang: Gubeng Klingsingan 68B Surabaya (Toko Bonek)">Cabang: Gubeng Klingsingan 68B (Toko Bonek)</option>
-                <option value="Cabang: Petemo Kuburan 40-H Surabaya">Cabang: Petemo Kuburan 40-H Surabaya</option>
+            <div class="col-md-6">
+              <label for="shoeNote" class="form-label small fw-semibold">Merek / Jenis Barang</label>
+              <input type="text" id="shoeNote" class="form-control form-control-sm" placeholder="Contoh: Sneaker putih, tas ransel, topi">
+            </div>
+            <div class="col-md-6">
+              <label for="areaSelect" class="form-label small fw-semibold">Area / Outlet</label>
+              <select id="areaSelect" class="form-select form-select-sm">
+                <option value="Antar-Jemput Area Sidoarjo">Antar-Jemput Area Sidoarjo</option>
+                <option value="Antar-Jemput Area Surabaya">Antar-Jemput Area Surabaya</option>
+                <option value="Pusat — Graha Candimas Blok B3 Candi Sidoarjo">Pusat — Graha Candimas Blok B3 Candi Sidoarjo</option>
+                <option value="Cabang — Gubeng Klingsingan 68B Surabaya">Cabang — Gubeng Klingsingan 68B Surabaya</option>
+                <option value="Cabang — Petemo Kuburan 40-H Surabaya">Cabang — Petemo Kuburan 40-H Surabaya</option>
               </select>
             </div>
-            <div class="col-md-7">
-              <label for="shoeNote" class="form-label small fw-semibold">Merk / Jenis Sepatu atau Tas</label>
-              <input type="text" id="shoeNote" class="form-control" placeholder="Contoh: Sneakers putih / Sepatu suede">
-            </div>
           </div>
 
-          <div class="mb-3">
-            <label for="addressInput" class="form-label small fw-semibold">Alamat Penjemputan / Catatan</label>
-            <textarea id="addressInput" class="form-control" rows="2" placeholder="Tulis alamat penjemputan atau catatan khusus..." required></textarea>
+          <div class="mb-4">
+            <label for="custAddress" class="form-label small fw-semibold">Alamat / Catatan Tambahan</label>
+            <textarea id="custAddress" class="form-control form-control-sm" rows="2" placeholder="Tulis alamat penjemputan atau catatan kondisi barang..."></textarea>
           </div>
 
-          <div class="summary-card mb-3">
+          <div class="summary-card mb-4">
             <div class="d-flex justify-content-between small mb-1">
               <span>Subtotal</span>
-              <span id="sumSubtotal">Rp 0</span>
+              <strong id="sumSubtotal">Rp 0</strong>
             </div>
-            <div class="d-flex justify-content-between small text-primary mb-2">
-              <span id="sumDiscountLabel">Diskon</span>
-              <span id="sumDiscount">- Rp 0</span>
+            <div class="d-flex justify-content-between small mb-1 text-success">
+              <span>Diskon (10% mulai 3 item)</span>
+              <strong id="sumDiscount">- Rp 0</strong>
             </div>
-            <div class="d-flex justify-content-between fw-bold fs-6 border-top pt-2">
-              <span>Estimasi Total Bill</span>
-              <span id="sumTotal">Rp 0</span>
+            <div class="d-flex justify-content-between fw-bold border-top pt-2 mt-2">
+              <span>Estimasi Total</span>
+              <span id="sumTotal" class="text-teal">Rp 0</span>
             </div>
           </div>
 
           <button type="submit" class="btn-wa-submit">
-            <i class="bi bi-whatsapp me-2"></i>Kirim Pesanan ke WhatsApp
+            <i class="bi bi-whatsapp me-1"></i> Kirim Pesanan via WhatsApp
           </button>
         </form>
       </div>
@@ -1005,270 +1031,134 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="row g-4 align-items-center">
-        <div class="col-md-6 d-flex align-items-center gap-3">
+      <div class="row g-4 align-items-start">
+        <div class="col-md-5 d-flex gap-3 align-items-start">
           <img src="logo-supermidclean.jpg" alt="Logo SuperMidCleanShoes" class="footer-logo">
           <div>
-            <div class="fw-bold text-white text-uppercase">SUPERMIDCLEANSHOES</div>
-            <div class="small" style="color: #5eead4; font-style: italic;">"Love Your Shoes" • Rise &amp; Shine Clean</div>
-            <p class="small text-light opacity-75 mb-0 mt-1">
-              Layanan cuci &amp; perawatan sepatu, tas, dan topi dengan antar-jemput, pusat, dan cabang area Surabaya &amp; Sidoarjo.
+            <div class="fw-bold text-white">SUPERMIDCLEANSHOES</div>
+            <div class="small mb-2" style="color: #5eead4;">Love Your Shoes</div>
+            <p class="small text-secondary mb-2">
+              Layanan cuci dan perawatan sepatu, tas, dan topi untuk area Sidoarjo &amp; Surabaya.
             </p>
+            <div class="small">
+              Booking: <a href="https://linktr.ee/supermidclean" target="_blank" rel="noopener" class="footer-link">linktr.ee/supermidclean</a>
+            </div>
           </div>
         </div>
 
-        <div class="col-md-6">
-          <div class="small mb-1"><i class="bi bi-geo-alt-fill text-info me-2"></i>Antar-Jemput, Pusat &amp; Cabang Surabaya &amp; Sidoarjo</div>
-          <div class="small mb-1"><i class="bi bi-whatsapp text-success me-2"></i><a href="https://wa.me/6282327160026" target="_blank" rel="noopener" class="footer-link">082327160026</a></div>
-          <div class="small text-light opacity-75">
-            <i class="bi bi-instagram me-1"></i> IG: <strong>super.midclean</strong> &nbsp;•&nbsp;
-            <i class="bi bi-tiktok me-1"></i> TikTok: <strong>super.midclean</strong>
+        <div class="col-md-4">
+          <div class="fw-bold small text-uppercase mb-2" style="color: #5eead4;">Lokasi &amp; Kontak</div>
+          <p class="small text-secondary mb-1">Pusat: Graha Candimas Blok B3 Candi Sidoarjo</p>
+          <p class="small text-secondary mb-1">Cabang: Gubeng Klingsingan 68B &amp; Petemo Kuburan 40-H Surabaya</p>
+          <p class="small text-secondary mb-0">WhatsApp: <a href="https://wa.me/6282327160026" target="_blank" rel="noopener" class="footer-link">0823-2716-0026</a></p>
+        </div>
+
+        <div class="col-md-3">
+          <div class="fw-bold small text-uppercase mb-2" style="color: #5eead4;">Menu Cepat</div>
+          <div class="d-flex flex-column gap-1 small">
+            <button type="button" onclick="openPage('home')" class="btn btn-link p-0 text-start footer-link">Beranda</button>
+            <button type="button" onclick="openPage('services')" class="btn btn-link p-0 text-start footer-link">Layanan</button>
+            <button type="button" onclick="openPage('education')" class="btn btn-link p-0 text-start footer-link">Edukasi</button>
+            <button type="button" onclick="openPage('testimonials')" class="btn btn-link p-0 text-start footer-link">Testimoni</button>
+            <button type="button" onclick="openPage('order')" class="btn btn-link p-0 text-start footer-link">Pemesanan</button>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 SuperMidCleanShoes • Sidoarjo &amp; Surabaya</span>
-        <span>IG &amp; TikTok: @super.midclean • WA: 082327160026</span>
+        <span>&copy; SuperMidCleanShoes — Love Your Shoes</span>
+        <span>Sidoarjo &amp; Surabaya</span>
       </div>
     </div>
   </footer>
 
   <script>
     const ADMIN_WA = "6282327160026";
-    const REVIEWS_STORAGE_KEY = "supermidclean_reviews_v5";
-
-    const DEFAULT_REVIEWS = [
-      {
-        name: "Rizky Pratama",
-        rating: 5,
-        text: "Midsole sepatu putih saya kembali bersih dan wangi, proses antar-jemput dan ke cabang juga mudah.",
-        photo: ""
-      },
-      {
-        name: "Nadia Kusuma",
-        rating: 5,
-        text: "Suede dan tas ransel dirawat rapi, tidak merusak bahan. Recommended banget!",
-        photo: ""
-      }
-    ];
 
     const CLEANING_SERVICES = [
-      {
-        nama: "Fast Clean",
-        harga: 20000,
-        durasi: "2-3 Hari",
-        detail: "Upper, Midsole, Outsole",
-        bagian: ["UPPER", "MIDSOLE", "OUTSOLE"]
-      },
-      {
-        nama: "Deep Clean",
-        harga: 30000,
-        durasi: "2-3 Hari",
-        detail: "Upper, Midsole, Outsole, Insole, Parfume",
-        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE", "INSOLE"]
-      },
-      {
-        nama: "Sepatu Putih",
-        harga: 35000,
-        durasi: "2-3 Hari",
-        detail: "Upper, Midsole, Outsole, Insole, Parfume",
-        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE", "INSOLE"]
-      }
+      { id: "fast-clean", nama: "Fast Clean", harga: 25000, durasi: "1–2 Hari", kategori: "Cleaning", deskripsi: "Pembersihan cepat bagian midsole dan upper untuk pemakaian harian." },
+      { id: "deep-clean", nama: "Deep Clean", harga: 35000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Pembersihan menyeluruh pada bagian upper, tali, insole, dan midsole." },
+      { id: "sepatu-putih", nama: "Sepatu Putih", harga: 40000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Perawatan khusus sepatu putih agar tampak bersih dan segar kembali." },
+      { id: "sepatu-wanita", nama: "Sepatu Wanita", harga: 35000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Pembersihan detail untuk sepatu kasual maupun sepatu wanita kesayangan." }
     ];
 
     const SPECIAL_SERVICES = [
-      {
-        nama: "Sepatu Kulit",
-        harga: 30000,
-        durasi: "2-3 Hari",
-        detail: "Sepatu Boot, Fantofel",
-        bagian: ["UPPER", "MIDSOLE", "OUTSOLE"]
-      },
-      {
-        nama: "Re-Paint",
-        harga: 40000,
-        durasi: "5-6 Hari",
-        detail: "Pewarnaan Ulang",
-        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE"]
-      },
-      {
-        nama: "Sepatu Wanita",
-        harga: 25000,
-        durasi: "2-3 Hari",
-        detail: "Sepatu Hak Tinggi, Flat Shoes",
-        bagian: ["UPPER", "INSOLE", "OUTSOLE"]
-      },
-      {
-        nama: "Sepatu Suede",
-        harga: 35000,
-        durasi: "4-5 Hari",
-        detail: "Sepatu dengan Kulit Berbahan Suede",
-        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE"]
-      },
-      {
-        nama: "Tas dan Topi",
-        harga: 20000,
-        durasi: "2-3 Hari",
-        detail: "Tas Selempang dan Topi",
-        bagian: ["UPPER", "INSOLE"]
-      },
-      {
-        nama: "Sepatu Anak",
-        harga: 20000,
-        durasi: "2-3 Hari",
-        detail: "Sepatu Anak",
-        bagian: ["LACES", "UPPER", "MIDSOLE", "OUTSOLE"]
-      },
-      {
-        nama: "Tas Ransel",
-        harga: 45000,
-        durasi: "6-7 Hari",
-        detail: "Tas Ransel",
-        bagian: ["UPPER", "LACES", "INSOLE"]
-      }
+      { id: "sepatu-suede", nama: "Sepatu Suede", harga: 45000, durasi: "3–4 Hari", kategori: "Special Care", deskripsi: "Perawatan bahan suede dengan sikat dan teknik sesuai karakter bulu bahan." },
+      { id: "sepatu-kulit", nama: "Sepatu Kulit", harga: 45000, durasi: "3–4 Hari", kategori: "Special Care", deskripsi: "Pembersihan dan perawatan bahan kulit agar tetap lentur dan terawat." },
+      { id: "re-paint", nama: "Re-Paint", harga: 65000, durasi: "4–7 Hari", kategori: "Special Care", deskripsi: "Penyegaran warna pada bagian tertentu yang mulai memudar atau lecet." },
+      { id: "tas-ransel", nama: "Tas Ransel", harga: 45000, durasi: "3–4 Hari", kategori: "Tas & Topi", deskripsi: "Pembersihan bagian luar, dalam, resleting, dan tali tas ransel." },
+      { id: "topi", nama: "Topi", harga: 25000, durasi: "1–2 Hari", kategori: "Tas & Topi", deskripsi: "Pembersihan noda dan keringat pada topi dengan menjaga bentuk brim." },
+      { id: "sepatu-anak", nama: "Sepatu Anak", harga: 25000, durasi: "1–2 Hari", kategori: "Cleaning", deskripsi: "Perawatan lembut untuk sepatu sekolah maupun sepatu bermain anak." }
     ];
 
     const ALL_SERVICES = [...CLEANING_SERVICES, ...SPECIAL_SERVICES];
 
-    const PAGE_META = {
-      home: {
-        sectionId: "page-home",
-        title: "BERANDA",
-        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button>`
-      },
-      services: {
-        sectionId: "page-services",
-        title: "LAYANAN KAMI",
-        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>Layanan</span>`
-      },
-      education: {
-        sectionId: "page-education",
-        title: "EDUKASI PERAWATAN",
-        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>Edukasi</span>`
-      },
-      testimonials: {
-        sectionId: "page-testimonials",
-        title: "TESTIMONI PELANGGAN",
-        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>Testimoni</span>`
-      },
-      order: {
-        sectionId: "page-order",
-        title: "PEMESANAN",
-        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>Pemesanan</span>`
-      }
-    };
+    const DEFAULT_REVIEWS = [
+      { nama: "Dinda Rahma", rating: 5, ulasan: "Sepatu putih dan suede jadi bersih lagi, pelayanan ramah dan antar-jemputnya membantu banget." },
+      { nama: "Bagas Saputra", rating: 5, ulasan: "Deep clean rapi, hasil sesuai ekspektasi. Lokasi di Graha Candimas juga mudah dijangkau." }
+    ];
 
     function formatRp(num) {
       return "Rp " + Number(num || 0).toLocaleString("id-ID");
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function renderShoeAnatomySvg(bagianList) {
-      const hasLaces = bagianList.includes("LACES");
-      const hasInsole = bagianList.includes("INSOLE");
-      const hasUpper = bagianList.includes("UPPER");
-      const hasMidsole = bagianList.includes("MIDSOLE");
-      const hasOutsole = bagianList.includes("OUTSOLE");
-
+    function createShoeSvg(accentHex) {
       return `
-        <svg viewBox="0 0 260 120" class="shoe-diagram" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          ${hasLaces ? `
-            <line x1="126" y1="36" x2="108" y2="20" stroke="#0d9488" stroke-width="1.2"/>
-            <text x="106" y="18" font-size="7.5" font-weight="700" fill="#0f172a" text-anchor="end">LACES</text>
-          ` : ""}
-          ${hasInsole ? `
-            <line x1="94" y1="54" x2="72" y2="24" stroke="#7c3aed" stroke-width="1.2"/>
-            <text x="70" y="22" font-size="7.5" font-weight="700" fill="#0f172a" text-anchor="end">INSOLE</text>
-          ` : ""}
-          ${hasUpper ? `
-            <line x1="168" y1="54" x2="188" y2="34" stroke="#0d9488" stroke-width="1.2"/>
-            <text x="191" y="36" font-size="7.5" font-weight="700" fill="#0f172a">UPPER</text>
-          ` : ""}
-          ${hasMidsole ? `
-            <line x1="154" y1="78" x2="192" y2="72" stroke="#0284c7" stroke-width="1.2"/>
-            <text x="195" y="74" font-size="7.5" font-weight="700" fill="#0f172a">MIDSOLE</text>
-          ` : ""}
-          ${hasOutsole ? `
-            <line x1="146" y1="90" x2="192" y2="96" stroke="#ea580c" stroke-width="1.2"/>
-            <text x="195" y="99" font-size="7.5" font-weight="700" fill="#0f172a">OUTSOLE</text>
-          ` : ""}
-
-          <path d="M44 74 L56 44 L86 44 L104 58 L142 36 L154 44 L138 62 L182 72 C194 75 198 82 194 86 L46 86 C40 86 40 78 44 74 Z"
-                fill="${hasUpper ? "#ffffff" : "#e2e8f0"}"
-                stroke="#334155" stroke-width="1.6" stroke-linejoin="round"/>
-          ${hasLaces ? `
-            <path d="M116 52 L134 42 M122 57 L140 47 M128 62 L146 52"
-                  stroke="#0d9488" stroke-width="1.6" stroke-linecap="round"/>
-          ` : ""}
-          <rect x="43" y="81" width="152" height="5.5" rx="2"
-                fill="${hasMidsole ? "#bae6fd" : "#e2e8f0"}"
-                stroke="#334155" stroke-width="1.2"/>
-          <rect x="43" y="86.5" width="152" height="4.5" rx="2"
-                fill="${hasOutsole ? "#fed7aa" : "#cbd5e1"}"
-                stroke="#334155" stroke-width="1.2"/>
+        <svg viewBox="0 0 220 90" class="shoe-diagram" role="img" aria-hidden="true">
+          <path d="M18 66 C48 66, 72 64, 102 44 C118 33, 132 34, 148 44 C166 55, 186 56, 200 58 C204 59, 205 64, 200 66 Z" fill="#ffffff" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 66 L202 66 L202 73 L16 73 Z" fill="${accentHex}" opacity="0.22" stroke="#334155" stroke-width="2"/>
+          <path d="M114 39 L124 46 M122 36 L132 43 M130 35 L140 42" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       `;
     }
 
-    function buildServiceCard(item) {
-      const col = document.createElement("div");
-      col.className = "col-md-6 col-lg-4";
-      col.innerHTML = `
-        <div class="service-card">
-          <div class="service-visual-box">
-            <div class="service-top-meta">
-              <span class="service-wm">SUPERMIDCLEANSHOES</span>
-              <span class="service-dur">${escapeHtml(item.durasi)}</span>
+    function renderServiceCard(item, accentHex) {
+      return `
+        <div class="col-sm-6 col-lg-4">
+          <div class="service-card">
+            <div class="service-visual-box">
+              <div class="service-top-meta">
+                <span class="service-wm">${item.kategori}</span>
+                <span class="service-dur">${item.durasi}</span>
+              </div>
+              ${createShoeSvg(accentHex)}
             </div>
-            ${renderShoeAnatomySvg(item.bagian)}
-          </div>
-          <div class="service-card-body">
-            <div>
-              <div class="service-card-title">${escapeHtml(item.nama)}</div>
-              <div class="service-card-price">${formatRp(item.harga)}</div>
-              <div class="service-card-desc">${escapeHtml(item.detail)}</div>
+            <div class="service-card-body">
+              <div>
+                <div class="service-card-title">${item.nama}</div>
+                <div class="service-card-price">${formatRp(item.harga)}</div>
+                <p class="service-card-desc">${item.deskripsi}</p>
+              </div>
+              <button type="button" class="btn-select-service" onclick="pickServiceAndOrder('${item.nama.replace(/'/g, "\\'")}')">
+                Pilih Layanan
+              </button>
             </div>
-            <button type="button" class="btn-select-service" onclick="pickServiceAndOrder('${escapeHtml(item.nama)}')">
-              Pilih Layanan
-            </button>
           </div>
         </div>
       `;
-      return col;
     }
 
     function renderServices() {
-      const cleaningGrid = document.getElementById("cleaningGrid");
-      const specialGrid = document.getElementById("specialGrid");
-      const serviceSelect = document.getElementById("serviceSelect");
+      const cleaningEl = document.getElementById("cleaningGrid");
+      const specialEl = document.getElementById("specialGrid");
+      const selectEl = document.getElementById("serviceSelect");
 
-      cleaningGrid.innerHTML = "";
-      specialGrid.innerHTML = "";
-      serviceSelect.innerHTML = "";
-
-      CLEANING_SERVICES.forEach((item) => cleaningGrid.appendChild(buildServiceCard(item)));
-      SPECIAL_SERVICES.forEach((item) => specialGrid.appendChild(buildServiceCard(item)));
-
-      ALL_SERVICES.forEach((item) => {
-        const opt = document.createElement("option");
-        opt.value = item.nama;
-        opt.textContent = `${item.nama} — ${formatRp(item.harga)}`;
-        serviceSelect.appendChild(opt);
-      });
+      if (cleaningEl) {
+        cleaningEl.innerHTML = CLEANING_SERVICES.map((s) => renderServiceCard(s, "#0d9488")).join("");
+      }
+      if (specialEl) {
+        specialEl.innerHTML = SPECIAL_SERVICES.map((s) => renderServiceCard(s, "#0284c7")).join("");
+      }
+      if (selectEl) {
+        selectEl.innerHTML = ALL_SERVICES.map(
+          (s) => `<option value="${s.nama}">${s.nama} — ${formatRp(s.harga)}</option>`
+        ).join("");
+      }
     }
 
     function getReviews() {
       try {
-        const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+        const raw = localStorage.getItem("supermid_reviews_v1");
         if (!raw) return DEFAULT_REVIEWS;
         const parsed = JSON.parse(raw);
         return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_REVIEWS;
@@ -1278,97 +1168,107 @@
     }
 
     function renderReviews() {
-      const list = document.getElementById("testimonialList");
+      const listEl = document.getElementById("testimonialList");
+      if (!listEl) return;
       const reviews = getReviews();
-      list.innerHTML = reviews.map((rev) => {
-        const stars = "★".repeat(Number(rev.rating) || 5) + "☆".repeat(5 - (Number(rev.rating) || 5));
-        const photoHtml = rev.photo
-          ? `<img src="${escapeHtml(rev.photo)}" alt="Foto testimoni ${escapeHtml(rev.name)}" class="review-photo">`
-          : "";
-        return `
-          <div class="review-item">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <strong class="small">${escapeHtml(rev.name)}</strong>
-              <span class="stars-gold">${stars}</span>
+      listEl.innerHTML = reviews
+        .map((r) => {
+          const stars = "★".repeat(Number(r.rating) || 5) + "☆".repeat(5 - (Number(r.rating) || 5));
+          return `
+            <div class="review-item">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="small">${r.nama}</strong>
+                <span class="stars-gold">${stars}</span>
+              </div>
+              <p class="small text-secondary mb-0">${r.ulasan}</p>
             </div>
-            <p class="small text-secondary mb-0">${escapeHtml(rev.text)}</p>
-            ${photoHtml}
-          </div>
-        `;
-      }).join("");
+          `;
+        })
+        .join("");
     }
 
     function updateOrderSummary() {
-      const selectedName = document.getElementById("serviceSelect").value;
-      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value, 10) || 1);
-      const service = ALL_SERVICES.find((s) => s.nama === selectedName) || ALL_SERVICES[0];
+      const selectEl = document.getElementById("serviceSelect");
+      const qtyEl = document.getElementById("itemQty");
+      const subEl = document.getElementById("sumSubtotal");
+      const discEl = document.getElementById("sumDiscount");
+      const totEl = document.getElementById("sumTotal");
+      if (!selectEl || !qtyEl || !subEl || !discEl || !totEl) return;
 
-      const subtotal = service.harga * qty;
-      const hasDiscount = qty >= 3;
-      const discount = hasDiscount ? Math.round(subtotal * 0.1) : 0;
+      const selected = ALL_SERVICES.find((s) => s.nama === selectEl.value) || ALL_SERVICES[0];
+      const qty = Math.max(1, parseInt(qtyEl.value, 10) || 1);
+      const subtotal = selected.harga * qty;
+      const discount = qty >= 3 ? Math.round(subtotal * 0.1) : 0;
       const total = subtotal - discount;
 
-      document.getElementById("sumSubtotal").textContent = formatRp(subtotal);
-      document.getElementById("sumDiscountLabel").textContent = hasDiscount ? "Diskon (10% ≥ 3 item)" : "Diskon (10% mulai 3 item)";
-      document.getElementById("sumDiscount").textContent = "- " + formatRp(discount);
-      document.getElementById("sumTotal").textContent = formatRp(total);
+      subEl.textContent = formatRp(subtotal);
+      discEl.textContent = "- " + formatRp(discount);
+      totEl.textContent = formatRp(total);
     }
 
-    function openPage(pageKey, shouldScroll = true) {
-      const target = PAGE_META[pageKey] || PAGE_META.home;
+    function openPage(pageName, shouldScroll = true) {
+      const pages = ["home", "services", "education", "testimonials", "order"];
+      const validPage = pages.includes(pageName) ? pageName : "home";
 
-      Object.values(PAGE_META).forEach((meta) => {
-        document.getElementById(meta.sectionId).classList.add("d-none");
+      pages.forEach((p) => {
+        const sec = document.getElementById("page-" + p);
+        const nav = document.getElementById("nav-" + p);
+        if (sec) sec.classList.toggle("d-none", p !== validPage);
+        if (nav) nav.classList.toggle("active", p === validPage);
       });
-      document.getElementById(target.sectionId).classList.remove("d-none");
 
-      const heroBanner = document.getElementById("heroBanner");
-      const subTitleBar = document.getElementById("subPageTitleBar");
-      if (pageKey === "home") {
-        heroBanner.classList.remove("d-none");
-        subTitleBar.classList.add("d-none");
+      const heroEl = document.getElementById("heroBanner");
+      const titleBarEl = document.getElementById("subPageTitleBar");
+      const bannerTitleEl = document.getElementById("pageBannerTitle");
+      const bannerTrailEl = document.getElementById("pageBannerTrail");
+
+      const titles = {
+        services: "LAYANAN KAMI",
+        education: "EDUKASI PERAWATAN",
+        testimonials: "TESTIMONI PELANGGAN",
+        order: "PEMESANAN & ANTAR-JEMPUT"
+      };
+
+      if (validPage === "home") {
+        if (heroEl) heroEl.classList.remove("d-none");
+        if (titleBarEl) titleBarEl.classList.add("d-none");
       } else {
-        heroBanner.classList.add("d-none");
-        subTitleBar.classList.remove("d-none");
+        if (heroEl) heroEl.classList.add("d-none");
+        if (titleBarEl) titleBarEl.classList.remove("d-none");
+        if (bannerTitleEl) bannerTitleEl.textContent = titles[validPage] || "SUPERMIDCLEANSHOES";
+        if (bannerTrailEl) {
+          bannerTrailEl.innerHTML = `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>${titles[validPage] || ""}</span>`;
+        }
       }
 
-      document.querySelectorAll(".nav-btn-clean").forEach((btn) => btn.classList.remove("active"));
-      const activeNav = document.getElementById("nav-" + pageKey);
-      if (activeNav) activeNav.classList.add("active");
-
-      document.getElementById("pageBannerTitle").textContent = target.title;
-      document.getElementById("pageBannerTrail").innerHTML = target.trail;
-
       if (shouldScroll) {
-        document.getElementById("top-page").scrollIntoView({ behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
 
     function pickServiceAndOrder(serviceName) {
-      const select = document.getElementById("serviceSelect");
-      if (ALL_SERVICES.some((s) => s.nama === serviceName)) {
-        select.value = serviceName;
+      const selectEl = document.getElementById("serviceSelect");
+      if (selectEl) {
+        selectEl.value = serviceName;
+        updateOrderSummary();
       }
-      updateOrderSummary();
       openPage("order");
     }
 
     document.getElementById("serviceSelect").addEventListener("change", updateOrderSummary);
-    document.getElementById("qtyInput").addEventListener("input", updateOrderSummary);
+    document.getElementById("itemQty").addEventListener("input", updateOrderSummary);
 
     document.getElementById("reviewForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("revName").value.trim();
-      const rating = parseInt(document.getElementById("revRating").value, 10) || 5;
-      const text = document.getElementById("revText").value.trim();
-      if (!name || !text) return;
+      const nama = document.getElementById("revName").value.trim();
+      const rating = document.getElementById("revRating").value;
+      const ulasan = document.getElementById("revText").value.trim();
+      if (!nama || !ulasan) return;
 
-      const current = getReviews();
-      current.unshift({ name, rating, text, photo: "" });
+      const updated = [{ nama, rating, ulasan }, ...getReviews()];
       try {
-        localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(current.slice(0, 10)));
+        localStorage.setItem("supermid_reviews_v1", JSON.stringify(updated));
       } catch (err) {}
-
       this.reset();
       renderReviews();
     });
@@ -1378,10 +1278,10 @@
       const name = document.getElementById("custName").value.trim();
       const wa = document.getElementById("custWa").value.trim();
       const serviceName = document.getElementById("serviceSelect").value;
-      const qty = Math.max(1, parseInt(document.getElementById("qtyInput").value, 10) || 1);
-      const area = document.getElementById("areaSelect").value;
+      const qty = Math.max(1, parseInt(document.getElementById("itemQty").value, 10) || 1);
       const shoeNote = document.getElementById("shoeNote").value.trim() || "-";
-      const address = document.getElementById("addressInput").value.trim();
+      const area = document.getElementById("areaSelect").value;
+      const address = document.getElementById("custAddress").value.trim() || "-";
 
       const service = ALL_SERVICES.find((s) => s.nama === serviceName) || ALL_SERVICES[0];
       const subtotal = service.harga * qty;
@@ -1389,17 +1289,17 @@
       const total = subtotal - discount;
 
       const pesan = [
-        "Halo *SuperMidCleanShoes*, saya ingin memesan layanan:",
+        "Halo *SuperMidCleanShoes* (Love Your Shoes), saya ingin memesan layanan:",
         `• Nama: ${name}`,
         `• No. WA: ${wa}`,
         `• Layanan: ${service.nama} (${formatRp(service.harga)})`,
         `• Jumlah: ${qty} item/pasang`,
-        `• Merk/Jenis: ${shoeNote}`,
-        `• Area / Cabang: ${area}`,
+        `• Merek/Jenis: ${shoeNote}`,
+        `• Area / Outlet: ${area}`,
         `• Alamat/Catatan: ${address}`,
         `• Subtotal: ${formatRp(subtotal)}`,
         `• Diskon: - ${formatRp(discount)}`,
-        `• *Estimasi Total: ${formatRp(total)}*`
+        `*Estimasi Total: ${formatRp(total)}*`
       ].join("\n");
 
       const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesan)}`;
@@ -1411,5 +1311,6 @@
     updateOrderSummary();
     openPage("home", false);
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
