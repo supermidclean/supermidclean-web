@@ -60,6 +60,8 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-white);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .text-teal {
@@ -93,21 +95,23 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
 
-    .nav-link-clean {
+    .nav-btn-clean {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
       color: var(--ink-main);
       font-weight: 700;
       font-size: 0.76rem;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      text-decoration: none;
       padding: 6px 4px;
-      border-bottom: 2px solid transparent;
+      cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
     }
 
-    .nav-link-clean:hover,
-    .nav-link-clean.active {
+    .nav-btn-clean:hover,
+    .nav-btn-clean.active {
       color: var(--accent-teal);
       border-bottom-color: var(--accent-teal);
     }
@@ -116,7 +120,10 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      text-decoration: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
       gap: 4px;
     }
 
@@ -148,7 +155,7 @@
     .page-title-bar {
       background-color: var(--bg-soft);
       border-bottom: 1px solid var(--border-line);
-      padding: 28px 0;
+      padding: 26px 0;
     }
 
     .page-title-main {
@@ -166,20 +173,47 @@
       margin: 0;
     }
 
-    .breadcrumb-clean a {
+    .breadcrumb-link {
+      background: transparent;
+      border: none;
+      padding: 0;
       color: var(--accent-teal);
-      text-decoration: none;
       font-weight: 600;
+      cursor: pointer;
     }
 
-    .breadcrumb-clean a:hover {
+    .breadcrumb-link:hover {
       text-decoration: underline;
     }
 
     .page-container {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 36px 16px 24px;
+      flex: 1;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 28px 24px;
+    }
+
+    .quick-nav-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 18px;
+      height: 100%;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .quick-nav-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      border-color: rgba(13, 148, 136, 0.45);
     }
 
     .section-title-group {
@@ -327,15 +361,6 @@
       height: 100%;
     }
 
-    .info-banner-strip {
-      background-color: var(--bg-soft);
-      border: 1px solid var(--border-line);
-      border-left: 4px solid var(--accent-teal);
-      border-radius: 6px;
-      padding: 16px 20px;
-      margin: 36px 0;
-    }
-
     .btn-teal-solid {
       background: linear-gradient(90deg, var(--accent-teal), var(--accent-sky));
       color: #ffffff;
@@ -400,23 +425,23 @@
       background-color: var(--bg-soft);
       border: 1px solid var(--border-line);
       border-radius: 6px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
     }
 
     .review-photo {
       width: 100%;
-      max-height: 180px;
+      max-height: 220px;
       object-fit: cover;
       border-radius: 4px;
       border: 1px solid var(--border-line);
-      margin-top: 8px;
+      margin-top: 10px;
       display: block;
     }
 
     .stars-gold {
       color: #f59e0b;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
     }
 
     .summary-card {
@@ -435,6 +460,7 @@
       padding: 12px 18px;
       border-radius: 4px;
       width: 100%;
+      cursor: pointer;
       transition: background-color 0.15s ease;
     }
 
@@ -498,7 +524,9 @@
         <a href="https://wa.me/6282327160026" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> 082327160026</a>
         <a href="https://instagram.com/super.midclean" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
         <a href="https://www.tiktok.com/@super.midclean" target="_blank" rel="noopener"><i class="bi bi-tiktok"></i></a>
-        <a href="#order-section" onclick="showMainView()"><i class="bi bi-bag-check"></i> Pesan</a>
+        <button type="button" onclick="openPage('order')" class="breadcrumb-link text-muted fw-normal" style="font-size: 0.78rem;">
+          <i class="bi bi-bag-check"></i> Pesan
+        </button>
       </div>
     </div>
   </div>
@@ -506,24 +534,24 @@
   <header class="main-header py-3">
     <div class="container" style="max-width: 1120px;">
       <div class="row align-items-center text-center g-2">
-        <div class="col-5 col-md-4 d-flex justify-content-start justify-content-md-end gap-3 gap-lg-4">
-          <a href="#top-page" onclick="showMainView()" class="nav-link-clean">Beranda</a>
-          <a href="#cleaning-section" onclick="showMainView()" class="nav-link-clean active">Layanan</a>
-          <a href="#pusat-cabang-section" onclick="showMainView()" class="nav-link-clean d-none d-sm-inline">Pusat &amp; Cabang</a>
+        <div class="col-5 col-md-4 d-flex justify-content-start justify-content-md-end gap-2 gap-lg-3">
+          <button type="button" onclick="openPage('home')" class="nav-btn-clean active" id="nav-home">Beranda</button>
+          <button type="button" onclick="openPage('services')" class="nav-btn-clean" id="nav-services">Layanan</button>
+          <button type="button" onclick="openPage('education')" class="nav-btn-clean" id="nav-education">Edukasi</button>
         </div>
 
         <div class="col-2 col-md-4 d-flex justify-content-center">
-          <a href="#top-page" onclick="showMainView()" class="center-brand">
+          <button type="button" onclick="openPage('home')" class="center-brand">
             <img src="logo-supermidclean.jpg" alt="Logo SuperMidCleanShoes" class="center-logo">
             <span class="center-brand-name d-none d-md-inline">SUPERMIDCLEANSHOES</span>
             <span class="center-brand-tag d-none d-md-inline">Love Your Shoes</span>
-          </a>
+          </button>
         </div>
 
-        <div class="col-5 col-md-4 d-flex justify-content-end justify-content-md-start gap-2 gap-lg-3 align-items-center">
-          <a href="#order-section" onclick="showMainView()" class="nav-link-clean">Pemesanan</a>
-          <button type="button" onclick="showEducationView()" class="btn btn-sm btn-outline-dark fw-semibold" style="font-size: 0.74rem;">
-            Edukasi
+        <div class="col-5 col-md-4 d-flex justify-content-end justify-content-md-start gap-2 align-items-center">
+          <button type="button" onclick="openPage('testimonials')" class="nav-btn-clean" id="nav-testimonials">Testimoni</button>
+          <button type="button" onclick="openPage('order')" class="btn btn-sm btn-dark fw-semibold" style="font-size: 0.74rem;" id="nav-order">
+            Pemesanan
           </button>
         </div>
       </div>
@@ -532,194 +560,137 @@
 
   <div class="page-title-bar" id="top-page">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2" style="max-width: 1120px;">
-      <h1 class="page-title-main" id="pageBannerTitle">LAYANAN KAMI</h1>
+      <h1 class="page-title-main" id="pageBannerTitle">BERANDA</h1>
       <p class="breadcrumb-clean" id="pageBannerTrail">
-        <a href="#top-page" onclick="showMainView()">Beranda</a> / <span>Layanan Kami</span>
+        <button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button>
       </p>
     </div>
   </div>
 
   <main class="page-container">
-    <div id="mainCatalogView">
 
-      <section id="cleaning-section" class="mb-5">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
-          <div class="section-title-group mb-0">
-            <h2 class="section-heading">Cleaning &amp; Treatment</h2>
-            <div class="section-underline"></div>
-          </div>
-          <span class="badge text-bg-light border text-dark py-2 px-3">
-            <i class="bi bi-tag-fill text-success me-1"></i>Diskon 10% Otomatis untuk ≥ 3 Item / Pasang
-          </span>
-        </div>
-
-        <div class="row g-4" id="cleaningGrid"></div>
-      </section>
-
-      <section id="special-section" class="mb-5">
-        <div class="section-title-group">
-          <h2 class="section-heading">Special Care, Tas &amp; Topi</h2>
-          <div class="section-underline"></div>
-        </div>
-
-        <div class="row g-4" id="specialGrid"></div>
-      </section>
-
-      <section id="pusat-cabang-section" class="mb-5">
-        <div class="section-title-group">
-          <h2 class="section-heading">Pusat &amp; Cabang</h2>
-          <div class="section-underline"></div>
-        </div>
-
-        <div class="location-box">
-          <p class="small text-muted mb-3">
-            Lokasi <strong>Pusat</strong> dan <strong>Cabang</strong> layanan <strong>SuperMidCleanShoes</strong> untuk area Sidoarjo &amp; Surabaya:
-          </p>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <div class="location-card">
-                <div class="fw-bold text-uppercase small mb-1" style="color: var(--accent-teal);">Pusat</div>
-                <div class="fw-semibold text-dark">Graha Candimas Blok B3 Candi Sidoarjo</div>
-              </div>
+    <!-- HALAMAN 1: BERANDA -->
+    <section id="page-home">
+      <div class="hero-box mb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="badge text-bg-light border text-dark mb-2">
+              <i class="bi bi-geo-alt-fill text-teal me-1"></i>Sidoarjo &amp; Surabaya
+            </span>
+            <h2 class="h3 fw-bold mb-2">SuperMidCleanShoes — Love Your Shoes</h2>
+            <p class="text-secondary mb-3">
+              Jasa cuci &amp; perawatan sepatu, tas, dan topi dengan layanan antar-jemput, <strong>Pusat</strong>, dan <strong>Cabang</strong> area Sidoarjo &amp; Surabaya. Dapatkan <strong>diskon 10% otomatis</strong> untuk minimal 3 item/pasang.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn-teal-solid" onclick="openPage('services')">
+                <i class="bi bi-grid-3x3-gap me-1"></i>Lihat Layanan &amp; Tarif
+              </button>
+              <button type="button" class="btn btn-outline-dark fw-semibold" style="font-size: 0.85rem;" onclick="openPage('order')">
+                <i class="bi bi-whatsapp me-1"></i>Pesan Sekarang
+              </button>
             </div>
-            <div class="col-md-6">
-              <div class="location-card">
-                <div class="fw-bold text-uppercase small mb-1" style="color: var(--accent-teal);">Cabang</div>
-                <div class="fw-semibold text-dark mb-1">Gubeng Klingsingan 68B Surabaya (Toko Bonek)</div>
-                <div class="fw-semibold text-dark">Petemo Kuburan 40-H Surabaya</div>
-              </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="location-card bg-white">
+              <div class="fw-bold small text-uppercase mb-1" style="color: var(--accent-teal);">Promo Hemat</div>
+              <div class="h5 fw-bold text-dark mb-1">Diskon 10% Mulai 3 Item</div>
+              <p class="small text-muted mb-0">Berlaku untuk kombinasi sepatu, tas, atau topi pada satu pesanan.</p>
             </div>
           </div>
         </div>
-      </section>
-
-      <div class="info-banner-strip d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <div>
-          <div class="fw-bold small text-uppercase" style="color: var(--accent-teal);">Panduan Perawatan Bahan</div>
-          <div class="fw-bold text-dark">Kenali cara merawat bahan kanvas, suede, kulit, tas, dan topi agar tidak cepat rusak.</div>
-        </div>
-        <button type="button" class="btn-teal-solid" onclick="showEducationView()">
-          <i class="bi bi-book-half me-1"></i>Buka Halaman Edukasi
-        </button>
       </div>
 
-      <section id="order-section" class="pt-2">
-        <div class="order-panel">
-          <div class="row g-4">
-            <div class="col-lg-5" id="reviews-section">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <h2 class="h5 fw-bold mb-0">Testimoni Pelanggan</h2>
-                <span class="badge text-bg-light border text-dark">
-                  <i class="bi bi-star-fill text-warning me-1"></i>Google Business
-                </span>
-              </div>
-              <p class="small text-muted mb-3">
-                Ulasan pelanggan <strong>SuperMidCleanShoes</strong> untuk layanan area Sidoarjo &amp; Surabaya.
-              </p>
+      <div class="row g-3 mb-5">
+        <div class="col-md-4">
+          <div class="quick-nav-card">
+            <div class="fw-bold mb-1"><i class="bi bi-sparkles text-teal me-1"></i>Halaman Layanan</div>
+            <p class="small text-muted mb-3">Cek daftar tarif Fast Clean, Deep Clean, Sepatu Putih, Suede, Kulit, Re-Paint, Tas &amp; Topi.</p>
+            <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="openPage('services')">Buka Layanan</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="quick-nav-card">
+            <div class="fw-bold mb-1"><i class="bi bi-book-half text-teal me-1"></i>Halaman Edukasi</div>
+            <p class="small text-muted mb-3">Pelajari cara merawat setiap bahan agar awet dan tidak cepat rusak sebelum dicuci.</p>
+            <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="openPage('education')">Buka Edukasi</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="quick-nav-card">
+            <div class="fw-bold mb-1"><i class="bi bi-star-fill text-warning me-1"></i>Halaman Testimoni</div>
+            <p class="small text-muted mb-3">Lihat ulasan pelanggan atau buka halaman ulasan Google Business SuperMidCleanShoes.</p>
+            <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="openPage('testimonials')">Buka Testimoni</button>
+          </div>
+        </div>
+      </div>
 
-              <div id="testimonialList" class="mb-3"></div>
+      <div class="section-title-group">
+        <h2 class="section-heading">Pusat &amp; Cabang</h2>
+        <div class="section-underline"></div>
+      </div>
 
-              <a id="googleReviewLink" href="https://g.page/r/CTLbMUhHW1bpEAE/review" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm w-100 fw-semibold mb-3">
-                <i class="bi bi-google text-danger me-1"></i> Tulis &amp; Lihat Ulasan di Google Business
-              </a>
-
-              <form id="reviewForm" class="p-3 rounded bg-light border">
-                <div class="fw-bold small mb-2">Tambah Testimoni Lokal</div>
-                <div class="row g-2 mb-2">
-                  <div class="col-7">
-                    <input type="text" id="revName" class="form-control form-control-sm" placeholder="Nama pelanggan" required>
-                  </div>
-                  <div class="col-5">
-                    <select id="revRating" class="form-select form-select-sm">
-                      <option value="5">★★★★★ (5)</option>
-                      <option value="4">★★★★☆ (4)</option>
-                    </select>
-                  </div>
-                </div>
-                <textarea id="revText" class="form-control form-control-sm mb-2" rows="2" placeholder="Ceritakan hasil perawatan sepatu/tas..." required></textarea>
-                <button type="submit" class="btn btn-sm btn-dark w-100 fw-semibold">Simpan Testimoni</button>
-              </form>
+      <div class="location-box">
+        <p class="small text-muted mb-3">
+          Lokasi <strong>Pusat</strong> dan <strong>Cabang</strong> layanan <strong>SuperMidCleanShoes</strong> untuk area Sidoarjo &amp; Surabaya:
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="location-card">
+              <div class="fw-bold text-uppercase small mb-1" style="color: var(--accent-teal);">Pusat</div>
+              <div class="fw-semibold text-dark">Graha Candimas Blok B3 Candi Sidoarjo</div>
             </div>
-
-            <div class="col-lg-7">
-              <h2 class="h5 fw-bold mb-3">Form Pemesanan &amp; Antar-Jemput</h2>
-              <form id="orderForm">
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <label for="custName" class="form-label small fw-semibold">Nama Lengkap</label>
-                    <input type="text" id="custName" class="form-control" placeholder="Contoh: Dimas Aditya" required>
-                  </div>
-                  <div class="col-md-6">
-                    <label for="custWa" class="form-label small fw-semibold">Nomor WhatsApp</label>
-                    <input type="tel" id="custWa" class="form-control" placeholder="Contoh: 08123456789" required>
-                  </div>
-                </div>
-
-                <div class="row g-3 mb-3">
-                  <div class="col-md-7">
-                    <label for="serviceSelect" class="form-label small fw-semibold">Layanan</label>
-                    <select id="serviceSelect" class="form-select"></select>
-                  </div>
-                  <div class="col-md-5">
-                    <label for="qtyInput" class="form-label small fw-semibold">Jumlah (Pasang/Item)</label>
-                    <input type="number" id="qtyInput" class="form-control" min="1" value="1" required>
-                  </div>
-                </div>
-
-                <div class="row g-3 mb-3">
-                  <div class="col-md-5">
-                    <label for="areaSelect" class="form-label small fw-semibold">Area Antar-Jemput / Cabang</label>
-                    <select id="areaSelect" class="form-select">
-                      <option value="Antar-Jemput Sidoarjo">Antar-Jemput Sidoarjo</option>
-                      <option value="Antar-Jemput Surabaya">Antar-Jemput Surabaya</option>
-                      <option value="Cabang: Gubeng Klingsingan 68B Surabaya (Toko Bonek)">Cabang: Gubeng Klingsingan 68B (Toko Bonek)</option>
-                      <option value="Cabang: Petemo Kuburan 40-H Surabaya">Cabang: Petemo Kuburan 40-H Surabaya</option>
-                    </select>
-                  </div>
-                  <div class="col-md-7">
-                    <label for="shoeNote" class="form-label small fw-semibold">Merk / Jenis Sepatu atau Tas</label>
-                    <input type="text" id="shoeNote" class="form-control" placeholder="Contoh: Sneakers putih / Sepatu suede">
-                  </div>
-                </div>
-
-                <div class="mb-3">
-                  <label for="addressInput" class="form-label small fw-semibold">Alamat Penjemputan / Catatan</label>
-                  <textarea id="addressInput" class="form-control" rows="2" placeholder="Tulis alamat penjemputan atau catatan khusus..." required></textarea>
-                </div>
-
-                <div class="summary-card mb-3">
-                  <div class="d-flex justify-content-between small mb-1">
-                    <span>Subtotal</span>
-                    <span id="sumSubtotal">Rp 0</span>
-                  </div>
-                  <div class="d-flex justify-content-between small text-primary mb-2">
-                    <span id="sumDiscountLabel">Diskon</span>
-                    <span id="sumDiscount">- Rp 0</span>
-                  </div>
-                  <div class="d-flex justify-content-between fw-bold fs-6 border-top pt-2">
-                    <span>Estimasi Total Bill</span>
-                    <span id="sumTotal">Rp 0</span>
-                  </div>
-                </div>
-
-                <button type="submit" class="btn-wa-submit">
-                  <i class="bi bi-whatsapp me-2"></i>Kirim Pesanan ke WhatsApp
-                </button>
-              </form>
+          </div>
+          <div class="col-md-6">
+            <div class="location-card">
+              <div class="fw-bold text-uppercase small mb-1" style="color: var(--accent-teal);">Cabang</div>
+              <div class="fw-semibold text-dark mb-1">Gubeng Klingsingan 68B Surabaya (Toko Bonek)</div>
+              <div class="fw-semibold text-dark">Petemo Kuburan 40-H Surabaya</div>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <section id="educationView" class="d-none">
+    <!-- HALAMAN 2: LAYANAN -->
+    <section id="page-services" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div class="section-title-group mb-0">
+          <h2 class="section-heading">Cleaning &amp; Treatment</h2>
+          <div class="section-underline"></div>
+        </div>
+        <span class="badge text-bg-light border text-dark py-2 px-3">
+          <i class="bi bi-tag-fill text-success me-1"></i>Diskon 10% Otomatis untuk ≥ 3 Item / Pasang
+        </span>
+      </div>
+
+      <div class="row g-4 mb-5" id="cleaningGrid"></div>
+
+      <div class="section-title-group">
+        <h2 class="section-heading">Special Care, Tas &amp; Topi</h2>
+        <div class="section-underline"></div>
+      </div>
+
+      <div class="row g-4 mb-4" id="specialGrid"></div>
+
+      <div class="d-flex justify-content-between align-items-center pt-2">
+        <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="openPage('home')">
+          <i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda
+        </button>
+        <button type="button" class="btn-teal-solid" onclick="openPage('order')">
+          Lanjut ke Form Pemesanan <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: EDUKASI -->
+    <section id="page-education" class="d-none">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
           <h2 class="h4 fw-bold mb-1">Edukasi Perawatan Sepatu, Tas &amp; Topi</h2>
           <p class="text-muted small mb-0">Panduan perawatan berdasarkan bahan agar tidak cepat pudar atau rusak.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="showMainView()">
-          <i class="bi bi-arrow-left me-1"></i>Kembali ke Layanan
+        <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="openPage('home')">
+          <i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda
         </button>
       </div>
 
@@ -814,6 +785,135 @@
         </div>
       </div>
     </section>
+
+    <!-- HALAMAN 4: TESTIMONI -->
+    <section id="page-testimonials" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Testimoni Pelanggan</h2>
+          <p class="text-muted small mb-0">Ulasan pelanggan <strong>SuperMidCleanShoes</strong> untuk layanan area Sidoarjo &amp; Surabaya.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="openPage('home')">
+          <i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda
+        </button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div id="testimonialList"></div>
+          <a href="https://g.page/r/CTLbMUhHW1bpEAE/review" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm w-100 fw-semibold mt-2">
+            <i class="bi bi-google text-danger me-1"></i> Tulis &amp; Lihat Ulasan di Google Business
+          </a>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="order-panel">
+            <h3 class="h6 fw-bold mb-2">Tambah Testimoni (Perangkat Ini)</h3>
+            <p class="small text-muted mb-3">
+              Catatan: testimoni yang ditambahkan lewat form ini hanya tersimpan di browser perangkat Anda saat ini.
+            </p>
+            <form id="reviewForm">
+              <div class="mb-2">
+                <label for="revName" class="form-label small fw-semibold">Nama Pelanggan</label>
+                <input type="text" id="revName" class="form-control form-control-sm" placeholder="Nama pelanggan" required>
+              </div>
+              <div class="mb-2">
+                <label for="revRating" class="form-label small fw-semibold">Rating</label>
+                <select id="revRating" class="form-select form-select-sm">
+                  <option value="5">★★★★★ (5)</option>
+                  <option value="4">★★★★☆ (4)</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="revText" class="form-label small fw-semibold">Ulasan</label>
+                <textarea id="revText" class="form-control form-control-sm" rows="3" placeholder="Ceritakan hasil perawatan sepatu/tas..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-sm btn-dark w-100 fw-semibold">Simpan Testimoni</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: PEMESANAN -->
+    <section id="page-order" class="d-none">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+          <h2 class="h4 fw-bold mb-1">Form Pemesanan &amp; Antar-Jemput</h2>
+          <p class="text-muted small mb-0">Isi detail pesanan lalu kirimkan langsung ke WhatsApp <strong>SuperMidCleanShoes</strong>.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-dark fw-semibold" onclick="openPage('services')">
+          <i class="bi bi-arrow-left me-1"></i>Lihat Daftar Layanan
+        </button>
+      </div>
+
+      <div class="order-panel">
+        <form id="orderForm">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="custName" class="form-label small fw-semibold">Nama Lengkap</label>
+              <input type="text" id="custName" class="form-control" placeholder="Contoh: Dimas Aditya" required>
+            </div>
+            <div class="col-md-6">
+              <label for="custWa" class="form-label small fw-semibold">Nomor WhatsApp</label>
+              <input type="tel" id="custWa" class="form-control" placeholder="Contoh: 08123456789" required>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-7">
+              <label for="serviceSelect" class="form-label small fw-semibold">Layanan</label>
+              <select id="serviceSelect" class="form-select"></select>
+            </div>
+            <div class="col-md-5">
+              <label for="qtyInput" class="form-label small fw-semibold">Jumlah (Pasang/Item)</label>
+              <input type="number" id="qtyInput" class="form-control" min="1" value="1" required>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <label for="areaSelect" class="form-label small fw-semibold">Area Antar-Jemput / Cabang</label>
+              <select id="areaSelect" class="form-select">
+                <option value="Antar-Jemput Sidoarjo">Antar-Jemput Sidoarjo</option>
+                <option value="Antar-Jemput Surabaya">Antar-Jemput Surabaya</option>
+                <option value="Cabang: Gubeng Klingsingan 68B Surabaya (Toko Bonek)">Cabang: Gubeng Klingsingan 68B (Toko Bonek)</option>
+                <option value="Cabang: Petemo Kuburan 40-H Surabaya">Cabang: Petemo Kuburan 40-H Surabaya</option>
+              </select>
+            </div>
+            <div class="col-md-7">
+              <label for="shoeNote" class="form-label small fw-semibold">Merk / Jenis Sepatu atau Tas</label>
+              <input type="text" id="shoeNote" class="form-control" placeholder="Contoh: Sneakers putih / Sepatu suede">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="addressInput" class="form-label small fw-semibold">Alamat Penjemputan / Catatan</label>
+            <textarea id="addressInput" class="form-control" rows="2" placeholder="Tulis alamat penjemputan atau catatan khusus..." required></textarea>
+          </div>
+
+          <div class="summary-card mb-3">
+            <div class="d-flex justify-content-between small mb-1">
+              <span>Subtotal</span>
+              <span id="sumSubtotal">Rp 0</span>
+            </div>
+            <div class="d-flex justify-content-between small text-primary mb-2">
+              <span id="sumDiscountLabel">Diskon</span>
+              <span id="sumDiscount">- Rp 0</span>
+            </div>
+            <div class="d-flex justify-content-between fw-bold fs-6 border-top pt-2">
+              <span>Estimasi Total Bill</span>
+              <span id="sumTotal">Rp 0</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-wa-submit">
+            <i class="bi bi-whatsapp me-2"></i>Kirim Pesanan ke WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -849,7 +949,7 @@
 
   <script>
     const ADMIN_WA = "6282327160026";
-    const REVIEWS_STORAGE_KEY = "supermidclean_reviews_v2";
+    const REVIEWS_STORAGE_KEY = "supermidclean_reviews_v4";
 
     // Isi `photo` dengan path foto di repository GitHub jika ada, contoh: "images/ulasan-1.jpg"
     const DEFAULT_REVIEWS = [
@@ -944,6 +1044,34 @@
     ];
 
     const ALL_SERVICES = [...CLEANING_SERVICES, ...SPECIAL_SERVICES];
+
+    const PAGE_META = {
+      home: {
+        sectionId: "page-home",
+        title: "BERANDA",
+        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button>`
+      },
+      services: {
+        sectionId: "page-services",
+        title: "LAYANAN KAMI",
+        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>Layanan</span>`
+      },
+      education: {
+        sectionId: "page-education",
+        title: "EDUKASI PERAWATAN",
+        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>Edukasi</span>`
+      },
+      testimonials: {
+        sectionId: "page-testimonials",
+        title: "TESTIMONI PELANGGAN",
+        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>Testimoni</span>`
+      },
+      order: {
+        sectionId: "page-order",
+        title: "PEMESANAN",
+        trail: `<button type="button" class="breadcrumb-link" onclick="openPage('home')">Beranda</button> / <span>Pemesanan</span>`
+      }
+    };
 
     function formatRp(num) {
       return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -1100,29 +1228,33 @@
       document.getElementById("sumTotal").textContent = formatRp(total);
     }
 
-    function showMainView() {
-      document.getElementById("mainCatalogView").classList.remove("d-none");
-      document.getElementById("educationView").classList.add("d-none");
-      document.getElementById("pageBannerTitle").textContent = "LAYANAN KAMI";
-      document.getElementById("pageBannerTrail").innerHTML = `<a href="#top-page" onclick="showMainView()">Beranda</a> / <span>Layanan Kami</span>`;
-    }
+    function openPage(pageKey, shouldScroll = true) {
+      const target = PAGE_META[pageKey] || PAGE_META.home;
 
-    function showEducationView() {
-      document.getElementById("mainCatalogView").classList.add("d-none");
-      document.getElementById("educationView").classList.remove("d-none");
-      document.getElementById("pageBannerTitle").textContent = "EDUKASI PERAWATAN";
-      document.getElementById("pageBannerTrail").innerHTML = `<a href="#top-page" onclick="showMainView()">Beranda</a> / <span>Edukasi Perawatan</span>`;
-      document.getElementById("top-page").scrollIntoView({ behavior: "smooth" });
+      Object.values(PAGE_META).forEach((meta) => {
+        document.getElementById(meta.sectionId).classList.add("d-none");
+      });
+      document.getElementById(target.sectionId).classList.remove("d-none");
+
+      document.querySelectorAll(".nav-btn-clean").forEach((btn) => btn.classList.remove("active"));
+      const activeNav = document.getElementById("nav-" + pageKey);
+      if (activeNav) activeNav.classList.add("active");
+
+      document.getElementById("pageBannerTitle").textContent = target.title;
+      document.getElementById("pageBannerTrail").innerHTML = target.trail;
+
+      if (shouldScroll) {
+        document.getElementById("top-page").scrollIntoView({ behavior: "smooth" });
+      }
     }
 
     function pickServiceAndOrder(serviceName) {
-      showMainView();
       const select = document.getElementById("serviceSelect");
       if (ALL_SERVICES.some((s) => s.nama === serviceName)) {
         select.value = serviceName;
       }
       updateOrderSummary();
-      document.getElementById("order-section").scrollIntoView({ behavior: "smooth" });
+      openPage("order");
     }
 
     document.getElementById("serviceSelect").addEventListener("change", updateOrderSummary);
@@ -1181,6 +1313,7 @@
     renderServices();
     renderReviews();
     updateOrderSummary();
+    openPage("home", false);
   </script>
 </body>
 </html>
