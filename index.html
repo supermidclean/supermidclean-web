@@ -669,7 +669,7 @@
           <h1 class="hero-main-title">CUCI SEPATU MURAH DAN TERPERCAYA</h1>
           <div class="hero-love-line">Love Your Shoes</div>
           <p class="hero-subtitle">
-            Lebih dari sekadar cuci sepatu — kami merawat sepatu, tas, dan topi kesayangan Anda dengan layanan antar-jemput, Pusat, dan Cabang area Sidoarjo &amp; Surabaya. Diskon 10% mulai 3 item.
+            Clean Shoes &times; Good Vibes — kami merawat sepatu, tas, dan topi kesayangan Anda dengan layanan antar-jemput, Pusat, dan Cabang area Sidoarjo &amp; Surabaya. Diskon 10% mulai 3 item.
           </p>
           <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
             <button type="button" class="btn-hero-primary" onclick="openPage('services')">
@@ -1072,19 +1072,19 @@
     const ADMIN_WA = "6282327160026";
 
     const CLEANING_SERVICES = [
-      { id: "fast-clean", nama: "Fast Clean", harga: 25000, durasi: "1–2 Hari", kategori: "Cleaning", deskripsi: "Pembersihan cepat bagian midsole dan upper untuk pemakaian harian." },
-      { id: "deep-clean", nama: "Deep Clean", harga: 35000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Pembersihan menyeluruh pada bagian upper, tali, insole, dan midsole." },
-      { id: "sepatu-putih", nama: "Sepatu Putih", harga: 40000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Perawatan khusus sepatu putih agar tampak bersih dan segar kembali." },
-      { id: "sepatu-wanita", nama: "Sepatu Wanita", harga: 35000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Pembersihan detail untuk sepatu kasual maupun sepatu wanita kesayangan." }
+      { id: "fast-clean", nama: "Fast Clean", harga: 20000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Pembersihan upper, midsole, dan outsole." },
+      { id: "deep-clean", nama: "Deep Clean", harga: 30000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Pembersihan upper, midsole, outsole, insole, dan parfume." },
+      { id: "sepatu-putih", nama: "Sepatu Putih", harga: 35000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Perawatan upper, midsole, outsole, insole, dan parfume." },
+      { id: "sepatu-wanita", nama: "Sepatu Wanita", harga: 25000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Pembersihan sepatu hak tinggi dan flat shoes." }
     ];
 
     const SPECIAL_SERVICES = [
-      { id: "sepatu-suede", nama: "Sepatu Suede", harga: 45000, durasi: "3–4 Hari", kategori: "Special Care", deskripsi: "Perawatan bahan suede dengan sikat dan teknik sesuai karakter bulu bahan." },
-      { id: "sepatu-kulit", nama: "Sepatu Kulit", harga: 45000, durasi: "3–4 Hari", kategori: "Special Care", deskripsi: "Pembersihan dan perawatan bahan kulit agar tetap lentur dan terawat." },
-      { id: "re-paint", nama: "Re-Paint", harga: 65000, durasi: "4–7 Hari", kategori: "Special Care", deskripsi: "Penyegaran warna pada bagian tertentu yang mulai memudar atau lecet." },
-      { id: "tas-ransel", nama: "Tas Ransel", harga: 45000, durasi: "3–4 Hari", kategori: "Tas & Topi", deskripsi: "Pembersihan bagian luar, dalam, resleting, dan tali tas ransel." },
-      { id: "topi", nama: "Topi", harga: 25000, durasi: "1–2 Hari", kategori: "Tas & Topi", deskripsi: "Pembersihan noda dan keringat pada topi dengan menjaga bentuk brim." },
-      { id: "sepatu-anak", nama: "Sepatu Anak", harga: 25000, durasi: "1–2 Hari", kategori: "Cleaning", deskripsi: "Perawatan lembut untuk sepatu sekolah maupun sepatu bermain anak." }
+      { id: "sepatu-suede", nama: "Sepatu Suede", harga: 35000, durasi: "4–5 Hari", kategori: "Special Care", deskripsi: "Perawatan sepatu dengan kulit berbahan suede." },
+      { id: "sepatu-kulit", nama: "Sepatu Kulit", harga: 30000, durasi: "2–3 Hari", kategori: "Special Care", deskripsi: "Perawatan sepatu boot dan pantofel." },
+      { id: "re-paint", nama: "Re-Paint", harga: 40000, durasi: "5–6 Hari", kategori: "Special Care", deskripsi: "Pewarnaan ulang bagian yang mulai pudar." },
+      { id: "tas-ransel", nama: "Tas Ransel", harga: 45000, durasi: "5–6 Hari", kategori: "Tas & Topi", deskripsi: "Pembersihan menyeluruh tas ransel." },
+      { id: "tas-dan-topi", nama: "Tas & Topi", harga: 20000, durasi: "2–3 Hari", kategori: "Tas & Topi", deskripsi: "Pembersihan tas selempang dan topi." },
+      { id: "sepatu-anak", nama: "Sepatu Anak", harga: 20000, durasi: "2–3 Hari", kategori: "Cleaning", deskripsi: "Perawatan khusus sepatu anak." }
     ];
 
     const ALL_SERVICES = [...CLEANING_SERVICES, ...SPECIAL_SERVICES];
@@ -1147,7 +1147,7 @@
       }
       if (selectEl) {
         selectEl.innerHTML = ALL_SERVICES.map(
-          (s) => `<option value="${s.nama}">${s.nama} — ${formatRp(s.harga)}</option>`
+          (s) => `<option value="${s.nama}">${s.nama} — ${formatRp(s.harga)} (${s.durasi})</option>`
         ).join("");
       }
     }
@@ -1288,7 +1288,7 @@
         "Halo *SuperMidCleanShoes* (Love Your Shoes), saya ingin memesan layanan:",
         `• Nama: ${name}`,
         `• No. WA: ${wa}`,
-        `• Layanan: ${service.nama} (${formatRp(service.harga)})`,
+        `• Layanan: ${service.nama} (${formatRp(service.harga)}, estimasi ${service.durasi})`,
         `• Jumlah: ${qty} item/pasang`,
         `• Merek/Jenis: ${shoeNote}`,
         `• Area / Outlet: ${area}`,
