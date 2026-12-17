@@ -404,6 +404,16 @@
       margin-bottom: 10px;
     }
 
+    .review-photo {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-line);
+      margin-top: 8px;
+      display: block;
+    }
+
     .stars-gold {
       color: #f59e0b;
       font-size: 0.82rem;
@@ -609,12 +619,12 @@
 
               <div id="testimonialList" class="mb-3"></div>
 
-              <a id="googleReviewLink" href="https://www.google.com/maps/search/?api=1&query=SuperMidCleanShoes+Sidoarjo+Surabaya" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm w-100 fw-semibold mb-3">
-                <i class="bi bi-google text-danger me-1"></i> Tulis Ulasan di Google Business
+              <a id="googleReviewLink" href="https://g.page/r/CTLbMUhHW1bpEAE/review" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm w-100 fw-semibold mb-3">
+                <i class="bi bi-google text-danger me-1"></i> Tulis &amp; Lihat Ulasan di Google Business
               </a>
 
               <form id="reviewForm" class="p-3 rounded bg-light border">
-                <div class="fw-bold small mb-2">Tambah Testimoni</div>
+                <div class="fw-bold small mb-2">Tambah Testimoni Lokal</div>
                 <div class="row g-2 mb-2">
                   <div class="col-7">
                     <input type="text" id="revName" class="form-control form-control-sm" placeholder="Nama pelanggan" required>
@@ -839,18 +849,21 @@
 
   <script>
     const ADMIN_WA = "6282327160026";
-    const REVIEWS_STORAGE_KEY = "supermidclean_reviews_v1";
+    const REVIEWS_STORAGE_KEY = "supermidclean_reviews_v2";
 
+    // Isi `photo` dengan path foto di repository GitHub jika ada, contoh: "images/ulasan-1.jpg"
     const DEFAULT_REVIEWS = [
       {
         name: "Rizky Pratama",
         rating: 5,
-        text: "Midsole sepatu putih saya kembali bersih dan wangi, proses antar-jemput dan ke cabang juga mudah."
+        text: "Midsole sepatu putih saya kembali bersih dan wangi, proses antar-jemput dan ke cabang juga mudah.",
+        photo: ""
       },
       {
         name: "Nadia Kusuma",
         rating: 5,
-        text: "Suede dan tas ransel dirawat rapi, tidak merusak bahan. Recommended banget!"
+        text: "Suede dan tas ransel dirawat rapi, tidak merusak bahan. Recommended banget!",
+        photo: ""
       }
     ];
 
@@ -1055,6 +1068,9 @@
       const reviews = getReviews();
       list.innerHTML = reviews.map((rev) => {
         const stars = "★".repeat(Number(rev.rating) || 5) + "☆".repeat(5 - (Number(rev.rating) || 5));
+        const photoHtml = rev.photo
+          ? `<img src="${escapeHtml(rev.photo)}" alt="Foto testimoni ${escapeHtml(rev.name)}" class="review-photo">`
+          : "";
         return `
           <div class="review-item">
             <div class="d-flex justify-content-between align-items-center mb-1">
@@ -1062,6 +1078,7 @@
               <span class="stars-gold">${stars}</span>
             </div>
             <p class="small text-secondary mb-0">${escapeHtml(rev.text)}</p>
+            ${photoHtml}
           </div>
         `;
       }).join("");
@@ -1119,7 +1136,7 @@
       if (!name || !text) return;
 
       const current = getReviews();
-      current.unshift({ name, rating, text });
+      current.unshift({ name, rating, text, photo: "" });
       try {
         localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(current.slice(0, 10)));
       } catch (err) {}
